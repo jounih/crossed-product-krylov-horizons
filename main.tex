@@ -1,0 +1,1386 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,array,graphicx,xcolor,titlesec,caption,enumitem}
+\usepackage[expansion=false]{microtype}
+\usepackage[letterpaper,hmargin=0.60in,vmargin=0.56in,columnsep=0.22in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!70!black,citecolor=blue!70!black,urlcolor=blue!70!black]{hyperref}
+
+\hypersetup{
+  pdftitle={Modular Crossed-Product Dressing, Horizon Shear Recurrence, and Polarized Krylov Probes of Discrete Black-Hole Horizons},
+  pdfauthor={Jouni Helminen}
+}
+
+\renewcommand{\thesection}{\Roman{section}}
+\titleformat{\section}{\normalfont\normalsize\bfseries\centering}{\thesection.}{0.45em}{}
+\titlespacing*{\section}{0pt}{7.2pt plus 1.5pt minus 1pt}{3.0pt plus 0.8pt}
+\titleformat{\subsection}{\normalfont\small\bfseries}{\thesubsection.}{0.4em}{}
+\titlespacing*{\subsection}{0pt}{4.8pt plus 1.2pt minus 0.8pt}{1.8pt plus 0.5pt}
+\captionsetup{font=footnotesize,labelfont=bf,skip=3.2pt}
+\setlist{topsep=1.5pt,itemsep=0.5pt,parsep=0pt,leftmargin=1.35em}
+
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{3.6pt plus 1.2pt minus 1pt}%
+  \setlength{\belowdisplayskip}{3.6pt plus 1.2pt minus 1pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt minus 1pt}%
+  \setlength{\belowdisplayshortskip}{2pt plus 1pt minus 1pt}%
+  \setlength{\textfloatsep}{5.8pt plus 1.5pt minus 1.5pt}%
+  \setlength{\dbltextfloatsep}{5.8pt plus 1.5pt minus 1.5pt}%
+  \setlength{\floatsep}{4.8pt plus 1.5pt minus 1.5pt}%
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\Id}{\mathbf{1}}
+\newcommand{\Sgen}{S_{\mathrm{gen}}}
+\newcommand{\Smat}{S_{\mathrm{matter}}}
+\newcommand{\Ncut}{N_{\partial}}
+
+\begin{document}
+\raggedbottom
+
+\twocolumn[{%
+\begin{@twocolumnfalse}
+\begin{center}
+  {\Large\bfseries Modular Crossed-Product Dressing, Horizon Shear Recurrence,\\[2pt]
+   and Polarized Krylov Probes of Discrete Black-Hole Horizons\par}
+  \vspace{5pt}
+  {\normalsize Jouni Helminen\par}
+  \vspace{1.5pt}
+  {\small\itshape Independent Researcher \quad (\href{mailto:jouni@helminen.co}{\texttt{jouni@helminen.co}})\par}
+  \vspace{1.5pt}
+  {\footnotesize December 8, 2026\par}
+\end{center}
+\vspace{2pt}
+\noindent\rule{\linewidth}{0.6pt}\vspace{4pt}
+\begin{center}
+\begin{minipage}{0.94\textwidth}
+\small\noindent\textbf{Abstract.}\enspace
+If the physical relative horizon-boost generator $H_B$ has an equally spaced
+spectrum, every bounded observable recurs periodically, obstructing agreement
+with decaying semiclassical graviton shear correlations. In modular
+crossed-product constructions of semiclassical gravitational algebras, however,
+an equally spaced bare area operator $\hat{x} = \hat{A}/(4G\hbar)$ is not the
+total boost generator; rather, $H_B^{(N)} = (\hat{x} + K_N)/(2\pi)$ combines
+bare area with the dimensionless modular Hamiltonian $K_N = -\ln\rho_N$ of
+resolved horizon matter. Working in a unified $\beta = 2\pi$ boost normalization
+throughout, we analyze how replacing Zhang and Liu's uniform-$H_B$ premise by a
+uniform bare area changes boost recurrence, Krylov growth, and refinement
+invariance. Bare-area observables still recur identically, whereas matter
+observables decouple from $\hat{x}$ and evolve under Araki--Woods modular flow:
+rational commensurate weights preserve periodic recurrence; irrational
+two-weight truncations decay exponentially at the bare period $T$ while
+exhibiting late-rapidity Dirichlet almost-recurrences (and every finite-$N$
+correlator remains Bohr almost-periodic, $\limsup_{\eta\to\infty}|F|=1$); and a
+bounded dense Type~$\mathrm{III}_1$ sequence suppresses revivals over extended
+windows while avoiding the Type~$\mathrm{I}_\infty$ degeneracy of unbounded
+$\lambda_j \to \infty$ sequences. Because fixed-$O(1)$ mode couplings over-damp
+intermediate rapidities, we construct an explicit weak-coupling central-limit
+discretization via $\sech(\pi\nu)/\tanh(\pi\nu) = 1/\sinh(\pi\nu)$ whose
+unrescaled full-window $L^\infty$ error against Zhang and Liu's semiclassical
+witness decays as $O(1/N)$ across $[0, 2\pi]$. Benchmarking Lanczos and Krylov
+probes across five discrete spectral families at matched bandwidth $\Lambda$, we
+show that two-point errors on uniform grids follow Poisson aliasing while
+$C_K^{(1)}(2\pi)$ detects the finite spectral cutoff $\Lambda$ even when
+two-point functions agree to double precision. Under the symmetric KMS inner
+product, single real shears and real rank-$1$ ports are invariant under
+$H \mapsto H^\top$, whereas complex helicity pairs flip $\operatorname{Im} F$,
+$G_{+\times}^{\mathrm{odd}}$, and $a_n$ while keeping $b_n$ and $C_K$ invariant
+unless a non-transposition perturbation is added; driven rank-$r$ ports satisfy
+a quadratic Volterra--Dyson stability bound. Finally, an entropy-matched
+Araki--Woods qubit proxy fed by refining discrete Hodge scalar $0$-form
+entanglement on $S^1$ and geodesic $S^2$ illustrates continuous-area and
+dyadic-grid trace compatibility, cutoff-invariant generalized entropy, and both
+raw and normalized center dissolution.
+\end{minipage}
+\end{center}
+\vspace{2pt}\noindent\rule{\linewidth}{0.6pt}\vspace{5pt}
+\end{@twocolumnfalse}
+}]
+
+% ============================================================================
+\section{Introduction}\label{sec:intro}
+% ============================================================================
+
+Quantum models of black-hole horizons exhibit a well-known structural contrast
+between discrete area spectra and continuum semiclassical dynamics. On one hand,
+area-quantization proposals going back to Bekenstein~\cite{Bekenstein1974}
+($\Delta A = 8\pi\ell_P^2$), Bekenstein and Mukhanov~\cite{BekensteinMukhanov1995}
+($\Delta A = 4\ln k\,\ell_P^2$), Hod~\cite{Hod1998} ($\Delta A = 4\ln 3\,\ell_P^2$),
+and Maggiore~\cite{Maggiore2008} ($\Delta A = 8\pi\ell_P^2$) place the horizon
+area operator on an equally spaced lattice, while non-uniform discrete area
+spectra arise in loop quantum gravity~\cite{RovelliSmolin1995,AshtekarLewandowski1997}
+and finite-dimensional holographic models place area in a nontrivial center
+$\mathcal{Z}(\mathcal{A})$ of a Type~$\mathrm{I}$ direct-sum
+algebra~\cite{Harlow2017}. On the other hand, continuum semiclassical gravity
+couples a Type~$\mathrm{III}_1$ quantum field algebra to gravitational modes via
+the Takesaki--Witten modular crossed
+product~\cite{Takesaki1973,Witten2022,CLPW2023,ChandrasekaranPeningtonWitten2023,JensenSorceSperanza2023,KudlerFlamLeutheusserSatishchandran2025},
+yielding a centerless Type~$\mathrm{II}_\infty$ factor whose canonical trace
+reproduces generalized entropy~\cite{Witten2022,ChandrasekaranPeningtonWitten2023}
+(consistent with bulk relative entropy~\cite{Jafferis2016}) and whose continuum
+Hartle--Hawking boost correlations decay smoothly~\cite{BisognanoWichmann1975},
+in contrast to the Poincaré recurrences of finite-dimensional quantum
+systems~\cite{Maldacena2003,BarbonRabinovici2003}.
+
+Three recent preprints sharpen this interface quantitatively. First, Zhang and
+Liu~\cite{ZhangLiu2026} observed that if the \emph{total} physical relative
+horizon-boost generator $H_B$ has an equally spaced spectrum
+$\spec(H_B) \subset h_* + \delta\Z$ ($\delta = \alpha_A / 8\pi$ in units
+$\ell_P^2 = G\hbar = 1$), then $e^{i T H_B} = e^{i T h_*}\Id$ forces every
+bounded observable to recur identically at rapidity $T = 2\pi/\delta$.
+Comparing a bounded two-sided sine shear witness against the Hartle--Hawking
+free-graviton state gives a black-hole-mass-independent lower bound
+$\epsilon_0 + \epsilon_T \ge D_w(T) > 0$, supported by a Duhamel stability bound
+against bounded perturbations, while Krylov
+complexity~\cite{Parker2019,DymarskySmolkin2021,Caputa2022,Barbon2019,Rabinovici2021}
+probes high-frequency boost transitions beyond finite-precision two-point data.
+Second, Akers, Moosa, and Reinking~\cite{AkersMoosaReinking2026} constructed an
+inductive limit taking finite-dimensional Type~$\mathrm{I}$ algebras with
+central area operator $\hat{x}$ to the centerless Type~$\mathrm{II}_\infty$
+crossed-product factor by twisting refinement embeddings so that the
+cutoff-independent coordinate is $\hat{q}_N = \hat{x} + K_N$, where $K_N$ is
+the modular Hamiltonian of $N$ resolved Araki--Woods~\cite{ArakiWoods1968}
+qubits. Third, Dorau, Much, and Verch~\cite{DorauMuchVerch2026} analyzed
+Rieffel-deformed fuzzy spheres $S^2_\theta$ near trapping horizons, where
+$O(\theta^2)$ state positivity imposes a finite angular-momentum cutoff
+$L(\theta) < \infty$, while general port-growth analysis~\cite{Helminen2026Ports}
+characterizes transposition blindness $H \mapsto H^\top$ and quadratic
+Volterra--Dyson port stability.
+
+In this note we examine four concrete mathematical-physics questions at the
+intersection of these constructions, using a single globally consistent
+$\beta = 2\pi$ boost normalization throughout:
+\begin{enumerate}
+  \item \emph{Modular crossed-product dressing and boost recurrence
+    (Section~\ref{sec:recurrence}, Theorem~\ref{thm:dichotomy}).}
+    Rather than refuting Zhang and Liu~\cite{ZhangLiu2026} under identical
+    premises, we show how replacing their uniform-$H_B$ hypothesis by a uniform
+    \emph{bare} area $\hat{x} = \hat{A}/4$ coupled to Araki--Woods matter via
+    $H_B^{(N)} = (\hat{x} + K_N)/(2\pi)$ partitions observables directly:
+    bare-area operators still recur identically, whereas matter operators
+    decouple from $\hat{x}$ and evolve under modular flow. We give an
+    apples-to-apples generator--dressing sign table, classify rational
+    commensurate vs.\ irrational two-weight vs.\ bounded dense
+    Type~$\mathrm{III}_1$ modular spectra (explicitly proving finite-$N$ Bohr
+    almost-periodicity and Araki--Woods factor type), audit full-window
+    $L^\infty$ and $L^2$ errors against $O_{\mathrm{sc}}(\eta)$, and construct
+    an explicit weak-coupling central-limit discretization achieving $O(1/N)$
+    unrescaled full-window convergence on $[0, 2\pi]$.
+  \item \emph{Bandwidth-matched Krylov spectral detector
+    (Section~\ref{sec:microscope}, Proposition~\ref{prop:su11}).}
+    Using the continuum $\mathfrak{su}(1,1)$ benchmark
+    $b_n^{(k)} = \frac{1}{2}\sqrt{n(n+2k-1)}$, we evaluate five discrete
+    frequency families at matched cutoff $\Lambda$ and across a bandwidth sweep
+    $\Lambda \in [8, 24]$. Two-point discrepancies on uniform grids are
+    quantitatively explained by Poisson aliasing (including the exact $16\pi$
+    recurrence of the uniform $h = 1/8$ dyadic grid), while $C_K^{(1)}(2\pi)$
+    serves as a sensitive detector of the UV spectral cutoff $\Lambda$ via
+    Szeg\H{o} saturation $b_n \to \Lambda/2$.
+  \item \emph{Polarized KMS chirality response and quadratic port stability
+    (Section~\ref{sec:chirality}, Theorems~\ref{thm:chirality} and~\ref{thm:kd}).}
+    Under the symmetric KMS inner product, real rank-$1$ ports and single real
+    shears are blind to transposition $H(-\phi) = H(\phi)^\top$, whereas
+    complex helicity seeds $B_\pm = (h_+ \pm i h_\times)/\sqrt{2}$ flip
+    $\operatorname{Im} F$, $G_{+\times}^{\mathrm{odd}}$, and $a_n$ while
+    keeping $b_n$ and $C_K$ invariant under pure transposition; splitting
+    $b_n, C_K$ requires a perturbation inequivalent to $H \mapsto H^\top$,
+    illustrated with a toy helicity-odd potential. Driven rank-$r$ horizon
+    ports obey a quadratic Volterra--Dyson bound $\varepsilon(1 + 2L + L^2/2)$.
+  \item \emph{Entropy-matched qubit proxy fed by refining discrete Hodge
+    complexes (Section~\ref{sec:hodge}, Theorem~\ref{thm:hodge}).}
+    We construct an Araki--Woods refinement proxy whose qubit modular weights
+    are matched to the scalar $0$-form Gaussian entanglement increments of
+    refining discrete exterior calculus (DEC) complexes on $S^1$ and geodesic
+    $S^2(1)$, verifying continuous-area and dyadic-grid trace compatibility
+    (under explicit dyadic-quantization and interior-support hypotheses),
+    density-matrix compatibility on the full refined algebra, cutoff-invariant
+    generalized entropy, and both raw and normalized center dissolution.
+\end{enumerate}
+
+\noindent\textbf{Global normalization convention.}
+Throughout Sections~\ref{sec:intro}--\ref{sec:outlook} we set
+$\ell_P^2 = G\hbar = 1$ and work with the dimensionless entropy-normalized bare
+area operator $\hat{x} := \hat{A}/4$, which for area spacing $\Delta A = \alpha_A$
+has spacing $\Delta x = \alpha_A / 4 = 2\pi\delta$ ($\delta := \alpha_A / 8\pi$).
+The dimensionless modular Hamiltonian of $N$ Araki--Woods qubits is
+$K_N = -\ln\rho_N$, the total entropy-normalized generator is
+$\hat{q}_N = \hat{x} + K_N$ (matching the Takesaki--Witten--Akers trace
+$\tau(A) = \int_\R e^x \Tr(A(x))\,dx$ and $\Sgen = \langle\hat{x}\rangle + \Smat + H[g]$
+in Section~\ref{sec:hodge}), and the physical relative horizon-boost generator
+with Hartle--Hawking KMS periodicity $\beta = 2\pi$ is
+\begin{equation}\label{eq:global-HB}
+  H_B^{(N)} := \frac{\hat{q}_N}{2\pi}
+  = \frac{\hat{x}}{2\pi} + \frac{K_N}{2\pi}
+  = H_{B,\mathrm{area}} + H_{B,\mathrm{matter}},
+\end{equation}
+so that $\spec(H_{B,\mathrm{area}}) \subset h_* + \delta\Z$, bare recurrence
+occurs at rapidity $T = 2\pi/\delta = 16\pi^2/\alpha_A$, and
+$\rho_N = e^{-K_N} = e^{-2\pi H_{B,\mathrm{matter}}}$. We work throughout with
+explicit operator-algebraic and finite-dimensional horizon models rather than a
+UV-complete quantum gravity theory.
+
+% ============================================================================
+\section{Modular Crossed-Product Dressing and Boost Recurrence}\label{sec:recurrence}
+% ============================================================================
+
+\subsection{Semiclassical witness and dressed multi-mode correlation}
+
+Near a Schwarzschild bifurcation surface, a relative boost $\alpha_\eta$ of
+rapidity $\eta$ dilates the right affine horizon coordinate
+$u_R \mapsto e^\eta u_R$ while holding the left insertion
+fixed~\cite{ZhangLiu2026}. In the Hartle--Hawking state of linearized
+gravitons, the normalized point-shear correlation has KMS periodicity
+$\beta = 2\pi$ (poles at $\eta = \pm i\pi$) and decays monotonically as
+\begin{equation}\label{eq:F1-cont}
+  F_1(\eta) = \frac{4e^\eta}{(1 + e^\eta)^2} = \sech^2(\eta/2).
+\end{equation}
+Using the compact cosine-bell logarithmic wave packet
+$g_w(x) = [1 + \cos(\pi x/w)]/(2w)$ for $|x| \le w$ (with Fourier transform
+$\tilde{g}_w(\nu) = \pi^2\sin(w\nu)/[w\nu(\pi^2 - w^2\nu^2)]$, $w = 1$, and
+normalization $j^2 V_w = 1$), Zhang and Liu~\cite{ZhangLiu2026} define the
+bounded two-sided sine witness
+$O_\eta = \sin(j X_L)\,\alpha_\eta(\sin(j X_R))$, $\|O_\eta\| \le 1$, whose
+semiclassical curve is
+\begin{equation}\label{eq:Osc-def}
+  O_{\mathrm{sc}}(\eta) = e^{-1}\sinh\!\left(\frac{G_w(\eta)}{V_w}\right),
+\end{equation}
+with $G_w(\eta) = c_2\int_0^\infty \frac{\nu\,\tilde{g}_w(\nu)^2\cos(\nu\eta)}{\sinh(\pi\nu)}\,d\nu$
+and $V_w = c_2\int_0^\infty \frac{\nu\,\tilde{g}_w(\nu)^2}{\tanh(\pi\nu)}\,d\nu$.
+Adaptive quadrature reproduces the benchmark constants of~\cite{ZhangLiu2026}:
+$G_1(0)/c_2 = 0.23533976$, $G_1(2\pi)/c_2 = 0.00211484$,
+$V_1/c_2 = 3.5287277$, $O_{\mathrm{sc}}(0) = 0.02455300$,
+$O_{\mathrm{sc}}(2\pi) = 0.00022048$, and at the Bekenstein--Maggiore spacing
+$\alpha_A = 8\pi$ ($\delta = 1$, $\Delta x = 2\pi$,
+$T = 2\pi$)~\cite{Bekenstein1974,Maggiore2008},
+\begin{equation}\label{eq:D1-bek}
+  \begin{aligned}
+    D_1(2\pi) &:= O_{\mathrm{sc}}(0) - O_{\mathrm{sc}}(2\pi) = 0.02433252,\\
+    E_{\mathrm{crit}} &:= D_1(2\pi)/(4\pi) = 0.00193632,
+  \end{aligned}
+\end{equation}
+while Hod's spacing $\alpha_A = 4\ln 3$~\cite{Hod1998}
+($\delta = \frac{\ln 3}{2\pi}$, $\Delta x = \ln 3$,
+$T_{\mathrm{Hod}} = \frac{4\pi^2}{\ln 3} \approx 35.9348$) gives
+$D_1(T_{\mathrm{Hod}}) = 0.02455300$. Whenever the \emph{total} boost generator
+$H_B$ satisfies $\spec(H_B) \subset h_* + \delta\Z$, $\alpha_T(B) = B$ holds
+for every bounded $B$, forcing any quantum expectation matching
+$O_{\mathrm{sc}}(0)$ within $\epsilon_0$ and $O_{\mathrm{sc}}(T)$ within
+$\epsilon_T$ to obey $\epsilon_0 + \epsilon_T \ge D_w(T) > 0$. (Non-uniform
+discrete area spectra such as loop quantum
+gravity~\cite{RovelliSmolin1995,AshtekarLewandowski1997} evade this exact
+periodicity directly because their eigenvalue ratios are irrational.)
+
+Here we keep a strictly equally spaced \emph{bare} area operator
+$\hat{x} = \hat{A}/4$ with $\spec(\hat{x}/2\pi) \subset h_* + \delta\Z$ on
+$\mathcal{V}_{\mathrm{area}}$, and couple it to $N$ Araki--Woods matter
+qubits~\cite{ArakiWoods1968,AkersMoosaReinking2026} with dimensionless left
+modular Hamiltonian
+\begin{equation}\label{eq:KN-def}
+  K_N = \sum_{j=1}^N K_{(j)}, \qquad
+  K_{(j)} = \lambda_j Z_j + \ln(2\cosh\lambda_j)\,\Id,
+\end{equation}
+and product reference state
+$\rho_N = e^{-K_N} = \bigotimes_{j=1}^N \mathrm{diag}(p_{0,j}, p_{1,j})$,
+$p_{0,j} = e^{-\lambda_j}/(2\cosh\lambda_j) = (1 + e^{2\lambda_j})^{-1}$,
+$p_{1,j} = 1 - p_{0,j}$ ($\lambda_j > 0$). Under the unified boost generator
+$H_B^{(N)} = (\hat{x} + K_N)/(2\pi)$ of~\eqref{eq:global-HB}, the boost flow is
+$\alpha_\eta(B) := e^{i\eta H_B^{(N)}} B e^{-i\eta H_B^{(N)}} = e^{i(\eta/2\pi)\hat{q}_N} B e^{-i(\eta/2\pi)\hat{q}_N}$.
+For any nonzero bounded operator $B$ and product state
+$\rho_{\mathrm{tot}} = \rho_N \otimes \rho_{\mathrm{area}}$, define the
+symmetric KMS inner product
+$(A | B)_{\rho_{\mathrm{tot}}} := \Tr(\rho_{\mathrm{tot}}^{1/2} A^\dagger \rho_{\mathrm{tot}}^{1/2} B)$
+and normalized return amplitude
+$F_B(\eta) := (B | \alpha_\eta(B))_{\rho_{\mathrm{tot}}} / (B | B)_{\rho_{\mathrm{tot}}}$.
+For the multi-mode bounded Weyl and sine matter observables
+$W_N := \exp(i\sum_{j=1}^N \theta_j X_j)$ and
+$S_N := \sin(\sum_{j=1}^N \theta_j X_j) = (W_N - W_N^\dagger)/(2i)$ acting on
+$\mathcal{Q}_{\ell,N} \otimes \Id_{\mathrm{area}}$, $\hat{x}$ drops out
+identically and each qubit evolves with boost frequency $\lambda_j/\pi$:
+$e^{i\frac{\eta\lambda_j}{2\pi} Z_j} e^{\pm i\theta_j X_j} e^{-i\frac{\eta\lambda_j}{2\pi} Z_j} = \cos\theta_j\,\Id \pm i\sin\theta_j\,[\cos(\lambda_j\eta/\pi) X_j - \sin(\lambda_j\eta/\pi) Y_j]$.
+Using $\Tr(\rho_{(j)}^{1/2} X_j \rho_{(j)}^{1/2} X_j) = \sech\lambda_j$
+(which matches one-sided $\beta = 2\pi$ KMS analyticity
+$\Tr(\rho_{(j)} X_j \alpha_{+i\pi}(X_j)) = p_{0,j} e^{\lambda_j} + p_{1,j} e^{-\lambda_j} = \sech\lambda_j$),
+evaluating the four Weyl pairings gives the exact closed form
+\begin{equation}\label{eq:exact-sine}
+  \begin{aligned}
+    (S_N | \alpha_\eta(S_N))_{\rho_N}
+    &= \frac{1}{2}\biggl[\prod_{j=1}^N \Bigl(c_j^2 + s_j^2 \sech\lambda_j \cos\!\Bigl(\frac{\lambda_j\eta}{\pi}\Bigr)\Bigr)\\
+    &\quad - \prod_{j=1}^N \Bigl(c_j^2 - s_j^2 \sech\lambda_j \cos\!\Bigl(\frac{\lambda_j\eta}{\pi}\Bigr)\Bigr)\biggr],
+  \end{aligned}
+\end{equation}
+where $c_j := \cos\theta_j$, $s_j := \sin\theta_j$, and
+$F_{\mathrm{Weyl}}(\eta) = \prod_{j=1}^N \frac{c_j^2 + s_j^2\sech\lambda_j\cos(\lambda_j\eta/\pi)}{c_j^2 + s_j^2\sech\lambda_j}$.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.95\textwidth]{fig1_modular_dephasing_recurrence.pdf}
+  \caption{\textbf{Full-window witness convergence, intermediate-rapidity over-damping, and extended rapidity traces under unified $H_B^{(N)} = (\hat{x}+K_N)/(2\pi)$.}
+  \textbf{(a)}~Full-window errors on $\eta \in [0, 2\pi]$ vs.\ qubit number $N$: at fixed coupling $\theta_j = 1$ ($\lambda = (0.85, 0.85\sqrt{2})$), $|F_{\sin}(T)|$ decays exponentially ($2.97\times 10^{-3}$ at $N = 12$) yet the rescaled full-window $L^\infty$ error $\mathcal{E}_\infty^{\mathrm{resc}}$ stalls and rises past $N = 6$ ($0.0065 = 0.27 D_1(2\pi)$ at $N = 12$) due to intermediate-rapidity collapse. By contrast, the constructive weak-coupling CLT discretization~\eqref{eq:clt-weights} ($N = 16\text{--}256$, unrescaled) drives both $\mathcal{E}_\infty$ and $\mathcal{E}_2$ down as $O(1/N)$ to $2.90\times 10^{-5}$ ($838\times$ below $D_1(2\pi)$).
+  \textbf{(b)}~Full-window profiles on $[0, 2\pi]$ comparing Zhang and Liu's semiclassical $O_{\mathrm{sc}}(\eta)$, the unrescaled CLT chain at $N = 64$, and the rescaled fixed-$\theta = 1$ chain at $N = 12$.
+  \textbf{(c)}~Extended rapidity trace $|F_{\mathrm{Weyl}}(\eta)|$ on $[0, 300]$ ($N = 12$, $\theta_j = 1$): rational Type~$\mathrm{III}_{e^{-2\pi/3}}$ weights $(\pi/3, 2\pi/3)$ recur identically at every $3T = 6\pi$; two-weight $\sqrt{2}$ $(0.85, 0.85\sqrt{2})$ exhibits Dirichlet almost-recurrence spikes ($0.885$ at $\eta \approx 115.4$, $0.979$ at $\eta \approx 279.0$); the bounded dense Type~$\mathrm{III}_1$ sequence $\lambda_j^{\mathrm{bb}} = 0.45 + 1.50\{\sqrt{j+1}\}$ ($j = 1,\dots,12$) remains $\le 0.0022$ across $\eta \in [4, 300]$ (while still Bohr almost-periodic as $\eta \to \infty$).}
+  \label{fig:dephasing}
+\end{figure*}
+
+\subsection{Dressing sign structure, recurrence taxonomy, and factor type}
+
+\begin{theorem}[Modular Boost Flow, Generator--Dressing Pairing, and Recurrence Taxonomy]\label{thm:dichotomy}
+Let $\hat{x}$ be a self-adjoint bare area operator commuting strongly with $K_N$
+in~\eqref{eq:KN-def}, with $\spec(\hat{x}/2\pi) \subset h_* + \delta\Z$
+($T = 2\pi/\delta$), $\hat{q}_N = \hat{x} + K_N$, and boost generator
+$H_B^{(N)} = \hat{q}_N/(2\pi)$.
+\begin{enumerate}
+  \item \emph{(Bare-area recurrence and matter decoupling.)}
+    For any bounded operator $B_{\mathrm{bare}}$ commuting strongly with $K_N$,
+    $e^{i T H_B^{(N)}} B_{\mathrm{bare}} e^{-i T H_B^{(N)}} = B_{\mathrm{bare}}$
+    and $|F_{\mathrm{bare}}(T)| = 1$ identically; if moreover $B_{\mathrm{bare}}$
+    preserves $D^\infty(\hat{x})$, then
+    $\ad_{H_B^{(N)}}^k(B_{\mathrm{bare}}) = \ad_{\hat{x}/2\pi}^k(B_{\mathrm{bare}})$
+    for all $k \ge 0$. Conversely, any matter operator $B_{\mathrm{mat}}\otimes\Id_x$
+    decouples from $\hat{x}$ and evolves purely under $e^{i(\eta/2\pi)K_N}$, while
+    factorized operators $W_N\otimes O_{\mathrm{area}}$ obey
+    $F_{W_N\otimes O_{\mathrm{area}}}(\eta) = F_{W_N}(\eta)F_{O_{\mathrm{area}}}(\eta)$.
+  \item \emph{(Continuous-area generator--dressing sign pairing.)}
+    Passing to the continuous-area crossed-product representation on
+    $\mathcal{Q}_{\ell,N} \otimes L^2(\R)_x$ with $[\hat{x}, \hat{p}] = i$,
+    define the shift unitaries $U_\pm := e^{\pm i\hat{p} K_N}$, the dressed
+    matter operators $B_\pm := U_\pm(a \otimes \Id)U_\pm^\dagger$, and the
+    $U_-$-conjugated good coordinate $\hat{q} := U_- \hat{q}_N U_-^\dagger = \hat{x}\otimes\Id$.
+    Evaluated on the common invariant core
+    $\mathcal{Q}_{\ell,N}\otimes \mathcal{S}(\R)_x$ (Schwartz space in $x$)
+    against both generators $\hat{q}_N$ and $\hat{q}$,
+    \begin{equation}\label{eq:sign-table}
+      \begin{aligned}
+        [\hat{q}_N, B_+] &= 0,\quad [\hat{q}, a\otimes\Id] = 0,\\
+        [\hat{q}_N, a\otimes\Id] &= [K_N, a]\otimes\Id,\\
+        [\hat{q}_N, B_-] &= 2U_-([K_N, a]\otimes\Id)U_-^\dagger,\\
+        [\hat{q}, B_\pm] &= \mp U_\pm([K_N, a]\otimes\Id)U_\pm^\dagger.
+      \end{aligned}
+    \end{equation}
+    In the representation of Ref.~\cite{AkersMoosaReinking2026} (where dressed
+    matter is $B_- = e^{-i\hat{p}K_N}(a\otimes\Id)e^{+i\hat{p}K_N}$ and the
+    limiting coordinate is $\hat{q} = \hat{x}\otimes\Id$), nontrivial modular
+    flow $[\hat{q}, B_-] = U_-([K_N, a]\otimes\Id)U_-^\dagger$ is unitarily
+    equivalent to evolving undressed $a\otimes\Id$ under $\hat{q}_N$.
+  \item \emph{(Commensurability, branch-rate decay, finite-$N$ Bohr
+    almost-periodicity, and Araki--Woods factor type.)}
+    \begin{itemize}
+      \item \emph{Rational commensurability:} If $\delta = q d_{\mathrm{base}}$
+        and $\lambda_j/\pi = p_j d_{\mathrm{base}}$ ($p_j, q \in \Z$, $q \ge 1$),
+        every transition frequency of $H_B^{(N)}$ lies in $d_{\mathrm{base}}\Z$,
+        enforcing exact recurrence $F_B(qT) = +1$ for all bounded $B$ and all $N$
+        (for the matter modular automorphism group $\alpha_\eta|_{\mathcal{Q}_{\ell,N}}$,
+        the minimal period divides $qT$ and equals
+        $2\pi/(d_{\mathrm{base}}\gcd_j|p_j|)$, attained by generic matter
+        observables and coinciding with $qT$ whenever $\gcd_j|p_j| = 1$).
+      \item \emph{Irrational two-weight decay at $T$:} For $N = 2M$ qubits with
+        equal proportions of two weights $(\lambda_1, \lambda_2)$ satisfying
+        $\lambda_1/\lambda_2 \notin \Q$ and uniform coupling
+        $\theta \notin \frac{\pi}{2}\Z$, define
+        $r_\pm(\lambda, T) := [\cos^2\theta \pm \sin^2\theta\,\sech\lambda\cos(\lambda T/\pi)]/[\cos^2\theta + \sin^2\theta\,\sech\lambda]$.
+        Then $c_{\mathrm{Weyl}} := -\frac{1}{2}\sum_{s=1}^2\ln|r_+(\lambda_s, T)| \in (0,\infty]$
+        and $c_- := -\frac{1}{2}\sum_{s=1}^2\ln|r_-(\lambda_s, T)| \in (0,\infty]$
+        (with $e^{-\infty} := 0$ at exact zeros of $r_\pm$);
+        $|F_{\mathrm{Weyl}}(T)| = e^{-c_{\mathrm{Weyl}}N}$ and
+        $|F_{\sin}(T)| = O(e^{-c_{\sin}N})$ with
+        $c_{\sin} := \min(c_{\mathrm{Weyl}}, c_-)$.
+      \item \emph{Finite-$N$ Bohr almost-periodicity vs.\ $N \to \infty$
+        Araki--Woods type:} Every finite-$N$ algebra $\mathcal{Q}_{\ell,N} \cong M_{2^N}(\C)$
+        is Type~$\mathrm{I}_{2^N}$, and $F_{\mathrm{Weyl}}(\eta), F_{\sin}(\eta)$
+        are finite trigonometric polynomials, hence Bohr almost-periodic with
+        $\limsup_{\eta\to\infty}|F_{\mathrm{Weyl}}(\eta)| = \limsup_{\eta\to\infty}|F_{\sin}(\eta)| = 1$;
+        if $\{\lambda_j/\pi\}_{j=1}^N$ has $\Q$-rank $d$, Dirichlet's
+        simultaneous approximation theorem guarantees almost-recurrences
+        $|F_{\mathrm{Weyl}}(\eta)| \ge 1 - O(\varepsilon^2)$ at rapidities
+        $\eta = O(\varepsilon^{-(d-1)})$ (taking $\eta \in (2\pi/\omega_1)\Z$,
+        recovering $O(1)$ exact periodicity at $d = 1$). In the $N \to \infty$
+        ITPFI$_2$ limit
+        $\mathcal{M} = \bigotimes_{j=1}^\infty (M_2(\C), \rho_{(j)})$~\cite{ArakiWoods1968},
+        $\mathcal{M}$ is Type~$\mathrm{I}_\infty$ iff
+        $\sum_{j=1}^\infty \min(p_{0,j}, p_{1,j}) < \infty$, Type~$\mathrm{III}_{e^{-2d}}$
+        for commensurate discrete weights $\lambda_j \in d\Z_{>0}$ satisfying
+        $\gcd\{m \in \Z_{>0} : md \text{ occurs infinitely often}\} = 1$,
+        and Type~$\mathrm{III}_1$ whenever $(\lambda_j)$ lies
+        in $[\lambda_-, \lambda_+] \subset (0,\infty)$ with at least two
+        subsequential limit (cluster) points of irrational ratio.
+    \end{itemize}
+  \item \emph{(Reconciliation with bounded-perturbation Duhamel bounds.)}
+    For $H_B = H_{B,\mathrm{area}} + E$ with bounded self-adjoint $E$, the
+    Duhamel inequality of Sec.~3.3 of Ref.~\cite{ZhangLiu2026},
+    $|\langle O_0 - O_T\rangle_Q| \le 2T\inf_{c\in\R}\|E - c\Id\|$, applies
+    whenever $E$ is bounded. For $H_{B,\mathrm{matter}}^{(N)} = K_N/(2\pi)$,
+    \begin{equation}\label{eq:K-seminorm}
+      \inf_{c\in\R}\bigl\|H_{B,\mathrm{matter}}^{(N)} - c\Id\bigr\|
+      = \frac{1}{2\pi}\sum_{j=1}^N |\lambda_j|,
+    \end{equation}
+    which already exceeds $E_{\mathrm{crit}}$ at $N = 1$ once
+    $|\lambda_1|/(2\pi) > E_{\mathrm{crit}}$ and grows as $\Omega(N)$ for any
+    sequence $|\lambda_j| \ge \lambda_{\min} > 0$ ($\Theta(N)$ when also bounded
+    above), so no bounded-perturbation ceiling constrains the $N \to \infty$
+    crossed product.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1)~Strong commutativity $[\hat{x}, K_N] = 0$ gives
+$e^{i\eta H_B^{(N)}} = e^{i\eta\hat{x}/(2\pi)} e^{i\eta K_N/(2\pi)}$. Since
+$[K_N, B_{\mathrm{bare}}] = 0$ and $e^{i T\hat{x}/(2\pi)} = e^{i T h_*}\Id$,
+conjugation by $e^{i T H_B^{(N)}}$ fixes $B_{\mathrm{bare}}$ identically. When
+$B_{\mathrm{bare}}$ preserves $D^\infty(\hat{x})$, induction with the Jacobi
+identity gives $[K_N, \ad_{\hat{x}}^k(B_{\mathrm{bare}})] = 0$ and
+$\ad_{\hat{q}_N}^k(B_{\mathrm{bare}}) = \ad_{\hat{x}}^k(B_{\mathrm{bare}})$.
+Matter decoupling and $W_N\otimes O_{\mathrm{area}}$ factorization follow
+directly from the same product decomposition.
+
+(2)~From $[\hat{x}, \hat{p}] = i$ we have
+$e^{\pm i\hat{p} c}\hat{x} e^{\mp i\hat{p} c} = \hat{x} \pm c$, hence
+$U_+ (\hat{x}\otimes\Id) U_+^\dagger = \hat{x} + K_N = \hat{q}_N$ and
+$U_-^\dagger (\hat{x}\otimes\Id) U_- = \hat{x} + K_N = \hat{q}_N$.
+Conjugating $[\hat{x}\otimes\Id, a\otimes\Id] = 0$ by $U_+$ gives
+$[\hat{q}_N, B_+] = 0$, while
+$[\hat{q}_N, B_-] = U_-[U_-^\dagger(\hat{x}+K_N)U_-, a\otimes\Id]U_-^\dagger = U_-[\hat{x}+2K_N, a\otimes\Id]U_-^\dagger = 2U_-([K_N,a]\otimes\Id)U_-^\dagger$.
+Likewise $[\hat{q}, B_\pm] = U_\pm[U_\pm^\dagger\hat{x}U_\pm, a\otimes\Id]U_\pm^\dagger = U_\pm[\hat{x}\mp K_N, a\otimes\Id]U_\pm^\dagger = \mp U_\pm([K_N,a]\otimes\Id)U_\pm^\dagger$.
+
+(3)~Every transition frequency of $H_B^{(N)}$ has the form
+$m\delta + \sum_j s_j(\lambda_j/\pi)$ ($m\in\Z$, $s_j\in\{-1,0,1\}$). Under
+commensurability this equals $d_{\mathrm{base}}(mq + \sum_j s_j p_j) \in d_{\mathrm{base}}\Z$,
+so $e^{iqT H_B^{(N)}} = e^{i(2\pi/d_{\mathrm{base}})H_B^{(N)}}$ is a scalar
+multiple of $\Id$; for matter-only observables ($m = 0$), frequencies lie in
+$d_{\mathrm{base}}\gcd_j|p_j|\Z$. For two irrational weights and
+$\theta \notin \frac{\pi}{2}\Z$, $\cos^2\theta > 0$ and
+$\sin^2\theta\,\sech\lambda_s > 0$, ensuring $|r_\pm(\lambda_s, T)| < 1$
+whenever $\cos(\lambda_s T/\pi) \neq \pm 1$ (notice that excluding
+$\theta \in \frac{\pi}{2} + \pi\Z$ rules out the edge case $c = 0$,
+$\cos(\lambda_s T/\pi) = -1$ where $|r_+| = 1$). Since
+$\lambda_1/\lambda_2 \notin \Q$, at least one $s$ satisfies
+$\cos(\lambda_s T/\pi) \neq 1$ and at least one satisfies
+$\cos(\lambda_s T/\pi) \neq -1$ (if both $\lambda_s T/\pi$ lay in $\pi\Z$,
+then $\lambda_1/\lambda_2$ would be rational), giving
+$c_{\mathrm{Weyl}}, c_- \in (0, \infty]$. Writing $F_{\sin}(T) = [P_+(T) - P_-(T)]/[P_+(0) - P_-(0)]$ yields
+$|F_{\sin}(T)| \le (e^{-c_{\mathrm{Weyl}}N} + e^{-c_- N})/(1 - P_-(0)/P_+(0)) = O(e^{-c_{\sin}N})$.
+For finite $N$, $F_{\mathrm{Weyl}}$ and $F_{\sin}$ are finite linear
+combinations of $e^{i\omega_a\eta}$ with $F(0) = 1$, hence Bohr
+almost-periodic with $\limsup_{\eta\to\infty}|F(\eta)| = 1$; choosing a
+$\Q$-basis $\{\omega_1,\dots,\omega_d\}$ scaled by its common denominator so
+that $\lambda_j/\pi \in \sum_{a=1}^d \Z\omega_a$, restricting to
+$\eta = 2\pi k/\omega_1$ ($k \in \Z_{>0}$), and applying
+Dirichlet's pigeonhole theorem to the remaining $d - 1$ ratios
+$\omega_a/\omega_1$ yields $\eta = O(\varepsilon^{-(d-1)})$ aligning all phases
+modulo $2\pi$ within $O(\varepsilon)$. The $N\to\infty$ ITPFI$_2$ classification
+follows from Araki and Woods~\cite{ArakiWoods1968}: $\sum_j \min(p_{0,j}, p_{1,j}) < \infty$
+characterizes Type~$\mathrm{I}_\infty$, commensurate weights with maximal step
+$d$ yield asymptotic ratio set $r_\infty(\mathcal{M}) = \{0\} \cup e^{2d\Z}$
+(Type~$\mathrm{III}_{e^{-2d}}$), and for $\lambda_j \in [\lambda_-, \lambda_+]$
+every mode satisfies $p_{0,j}p_{1,j} \ge (4\cosh^2\lambda_+)^{-1} > 0$, so every
+subsequential limit point $\mu = e^{-2\lambda}$ lies in $r_\infty(\mathcal{M})$;
+two subsequential limit points with $\lambda_a/\lambda_b \notin \Q$ generate a
+dense multiplicative subgroup of $(0,\infty)$, giving $r_\infty(\mathcal{M}) = [0,\infty)$
+(Type~$\mathrm{III}_1$).
+
+(4)~The extreme eigenvalues of $\frac{1}{2\pi}\sum_{j=1}^N \lambda_j Z_j$ are
+$\pm\frac{1}{2\pi}\sum_{j=1}^N |\lambda_j|$, uniquely minimized over shifts
+$c\Id$ at $c_* = \frac{1}{2\pi}\sum_j \ln(2\cosh\lambda_j)$ with half-width~\eqref{eq:K-seminorm}.
+\end{proof}
+
+\begin{remark}[Inductive-limit level dependence and premise replacement]\label{rem:level}
+In the inductive limit of Ref.~\cite{AkersMoosaReinking2026}, the total
+coordinate $\hat{q} = \hat{x}_r + K_r$ is independent of the refinement stage
+$r$. Consequently, if one fixes an equally spaced area spectrum
+$\spec(\hat{x}_0) = \Delta x\,\Z$ at stage $0$ with $K_0 = 0$, then
+$\spec(\hat{q}) = \Delta x\,\Z$ stays uniform at every stage $r$ and $H_B$
+recurs identically at $T$. Conversely, fixing a uniform bare spectrum
+$\spec(\hat{x}_N) = \Delta x\,\Z$ at level $N$ makes the coarser areas
+$\hat{x}_{r<N} = \hat{x}_N + K_{r\to N}$ non-uniform. Thus the finite-$N$ sweep
+in Table~\ref{tab:dephasing} compares a one-parameter family of distinct
+dressed models (each replacing Zhang and Liu's uniform-$H_B$ premise by a
+uniform bare $\hat{x}_N$), rather than successive refinements of a single
+uniform-$\hat{x}_0$ inductive chain.
+\end{remark}
+
+\subsection{Full-window error audit and constructive weak-coupling CLT}
+
+An endpoint-only test at $\eta = T$ can be misleading: rescaling $S_N$ to force
+$\epsilon_0 = 0$ and increasing $N$ at fixed coupling $\theta_j = 1$ drives
+$|F_{\sin}(T)| \to 0$ only by collapsing $F_{\sin}(\eta)$ toward a narrow peak
+near $\eta = 0$, introducing an $O(1)$ discrepancy against
+$O_{\mathrm{sc}}(\eta)$ at intermediate rapidities $\eta \sim 1$. To audit
+agreement honestly across the entire boost window $\eta \in [0, T]$, we measure
+both the full-window $L^\infty$ and $L^2$ errors
+\begin{equation}\label{eq:window-err}
+  \begin{aligned}
+    \mathcal{E}_\infty &:= \sup_{\eta \in [0, T]} \bigl|O_Q(\eta) - O_{\mathrm{sc}}(\eta)\bigr|,\\
+    \mathcal{E}_2 &:= \biggl(\frac{1}{T}\int_0^T\!\bigl|O_Q(\eta) - O_{\mathrm{sc}}(\eta)\bigr|^2 d\eta\biggr)^{\!1/2},
+  \end{aligned}
+\end{equation}
+writing $\mathcal{E}_\infty^{\mathrm{resc}}$ when $O_Q$ is rescaled to
+$O_Q^{\mathrm{resc}}(\eta) := O_{\mathrm{sc}}(0) F_{\sin}(\eta)$.
+
+We compare two regimes under the unified convention~\eqref{eq:global-HB}:
+\begin{itemize}
+  \item \emph{Regime A (fixed $O(1)$ coupling $\theta_j = 1$, $N = 2\text{--}12$):}
+    We evaluate four weight sequences: rational commensurate
+    Type~$\mathrm{III}_{e^{-2\pi/3}}$ $(\pi/3, 2\pi/3)$ (exact minimal period
+    $3T = 6\pi$ for both Weyl and sine observables); two-weight irrational
+    Type~$\mathrm{III}_1$ $\sqrt{2}$ $(0.85, 0.85\sqrt{2})$ and golden ratio
+    $(0.65, 0.65\phi)$; and the bounded dense Type~$\mathrm{III}_1$ broadband
+    sequence
+    \begin{equation}\label{eq:bb-iii1}
+      \lambda_j^{\mathrm{bb}} := 0.45 + 1.50\,\bigl\{\sqrt{j+1}\bigr\} \in [0.45, 1.95]
+    \end{equation}
+    for $j = 1,\dots,N$, where $\{y\} := y - \lfloor y\rfloor$. Since $\sqrt{j+2}-\sqrt{j+1} \to 0$
+    and $\sqrt{j+1}\to\infty$, $(\lambda_j^{\mathrm{bb}})$ is dense in
+    $[0.45, 1.95]$ with $\min(p_{0,j}, p_{1,j}) \ge (1 + e^{3.9})^{-1} > 0$, so
+    $\sum_j \min(p_{0,j}, p_{1,j}) = \infty$ and its $N\to\infty$ ITPFI$_2$
+    limit is genuinely Type~$\mathrm{III}_1$ by Theorem~\ref{thm:dichotomy}(3).
+    (By contrast, an unbounded growing sequence such as
+    $\lambda_j \sim 0.17\sqrt{j+1}$ satisfies
+    $\sum_j \min(p_{0,j}, p_{1,j}) < \infty$ and defines a Type~$\mathrm{I}_\infty$
+    factor.) Notice also that under~\eqref{eq:global-HB}, Hod's spacing
+    $\alpha_A = 4\ln 3$ ($\delta = \frac{\ln 3}{2\pi}$) resonates 1:1 with
+    Type~$\mathrm{III}_{1/3}$ weights $\lambda = \frac{1}{2}\ln 3$
+    ($F_{\sin}(T_{\mathrm{Hod}}) = 1$ to $10^{-14}$).
+  \item \emph{Regime B (constructive weak-coupling CLT discretization,
+    $N = 16\text{--}256$, unrescaled):}
+    Expanding~\eqref{eq:exact-sine} for $\theta_j = O(1/\sqrt{N})$ gives
+    $(S_N|\alpha_\eta(S_N))_{\rho_N} = \exp(-\sum_j\theta_j^2)\sinh(\sum_j\theta_j^2\sech\lambda_j\cos(\lambda_j\eta/\pi)) + O(\sum_j\theta_j^4)$.
+    Under the unified convention $\lambda_j = \pi\nu_j$, the hyperbolic identity
+    $\sech(\pi\nu)/\tanh(\pi\nu) = 1/\sinh(\pi\nu)$ maps the
+    Hartle--Hawking variance integrand directly to the two-point integrand:
+    taking $N$-point Gauss--Legendre nodes $\nu_j \in (0, \nu_{\max})$
+    ($\nu_{\max} = 12$) with weights $\Delta\nu_j$ and setting
+    \begin{equation}\label{eq:clt-weights}
+      \lambda_j = \pi\nu_j, \qquad
+      \theta_j^2 = \frac{c_2\,\nu_j\,\tilde{g}_1(\nu_j)^2\,\Delta\nu_j}{V_1\,\tanh(\pi\nu_j)}
+    \end{equation}
+    requires \emph{no post-hoc rescaling} of $S_N$ (note that $c_2$ cancels
+    against $V_1$ in~\eqref{eq:Osc-def}). At fixed $\nu_{\max} = 12$, the UV
+    tail above $\nu_{\max}$ carries $1.53\times 10^{-4}$ of $V_1$, producing a
+    small asymptotic UV floor $\approx 3.75\times 10^{-6}$, while for
+    Gauss--Legendre nodes the unrescaled expectation
+    $O_Q(\eta) := (S_N|\alpha_\eta(S_N))_{\rho_N}$ satisfies
+    $\mathcal{E}_\infty = O(\sqrt{\nu_{\max}}/N) + O(\nu_{\max}^{-4})$,
+    decaying as $O(1/N)$ at fixed $\nu_{\max}$ above the UV floor and
+    converging uniformly to $O_{\mathrm{sc}}(\eta)$ on $[0, 2\pi]$ as
+    $\nu_{\max} \to \infty$ with $\sqrt{\nu_{\max}}/N \to 0$.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{Top (Regime A, fixed $\theta_j = 1$): endpoint decay $|F_{\sin}(T)|$
+and rescaled full-window $L^\infty$ error $\mathcal{E}_\infty^{\mathrm{resc}}$
+on $[0, 2\pi]$ ($\delta = 1$, $D_1(2\pi) = 0.02433$); bare-area $B_{\mathrm{bare}}$
+has $|F(T)| = 1$ and $\mathcal{E}_\infty \ge D_1(2\pi)$, while rational
+$(\pi/3, 2\pi/3)$ retains exact $F(3T) = +1$ for all $N$. Bottom (Regime B,
+constructive weak-coupling CLT~\eqref{eq:clt-weights}, \emph{unrescaled}):
+$\epsilon_0$, $\epsilon_T$, and full-window absolute errors $\mathcal{E}_\infty, \mathcal{E}_2$
+decrease monotonically as $O(1/N)$.}
+\label{tab:dephasing}
+\scriptsize
+\renewcommand{\arraystretch}{1.08}
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+\multicolumn{6}{c}{\emph{Regime A: fixed $\theta_j = 1$ ($\sqrt{2}$: $(0.85, 0.85\sqrt{2})$; bb: Eq.~\eqref{eq:bb-iii1})}} \\
+\midrule
+$N$ & $|F_{\sin}(T)|_{\sqrt{2}}$ & $\mathcal{E}_\infty^{\mathrm{resc}}$ ($\sqrt{2}$) & $\|H_B^{\mathrm{mat}}{-}c\Id\|$ & $|F_{\sin}(T)|_{\mathrm{bb}}$ & $\mathcal{E}_\infty^{\mathrm{resc}}$ (bb) \\
+\midrule
+2  & $3.93{\times}10^{-1}$ & $9.88{\times}10^{-3}$ & $0.327$ & $7.24{\times}10^{-1}$ & $1.80{\times}10^{-2}$ \\
+4  & $1.44{\times}10^{-1}$ & $3.75{\times}10^{-3}$ & $0.653$ & $3.18{\times}10^{-2}$ & $3.37{\times}10^{-3}$ \\
+6  & $5.45{\times}10^{-2}$ & $1.59{\times}10^{-3}$ & $0.980$ & $2.41{\times}10^{-2}$ & $2.16{\times}10^{-3}$ \\
+8  & $2.07{\times}10^{-2}$ & $3.41{\times}10^{-3}$ & $1.306$ & $2.73{\times}10^{-3}$ & $4.22{\times}10^{-3}$ \\
+10 & $7.83{\times}10^{-3}$ & $5.11{\times}10^{-3}$ & $1.633$ & $3.28{\times}10^{-4}$ & $5.27{\times}10^{-3}$ \\
+12 & $2.97{\times}10^{-3}$ & $6.53{\times}10^{-3}$ & $1.960$ & $2.50{\times}10^{-4}$ & $7.12{\times}10^{-3}$ \\
+\midrule
+\multicolumn{6}{c}{\emph{Regime B: constructive CLT~\eqref{eq:clt-weights} (unrescaled, $\nu_{\max} = 12$)}} \\
+\midrule
+$N$ & $\epsilon_0$ & $\epsilon_T$ & $\mathcal{E}_\infty$ (abs.) & $\mathcal{E}_2$ (abs.) & $\|H_B^{\mathrm{mat}}{-}c\Id\|$ \\
+\midrule
+16  & $3.91{\times}10^{-4}$ & $1.46{\times}10^{-4}$ & $5.09{\times}10^{-4}$ & $3.60{\times}10^{-4}$ & $48.0$ \\
+32  & $1.98{\times}10^{-4}$ & $3.91{\times}10^{-5}$ & $2.46{\times}10^{-4}$ & $1.55{\times}10^{-4}$ & $96.0$ \\
+64  & $1.01{\times}10^{-4}$ & $1.99{\times}10^{-5}$ & $1.21{\times}10^{-4}$ & $7.66{\times}10^{-5}$ & $192.0$ \\
+128 & $5.25{\times}10^{-5}$ & $1.00{\times}10^{-5}$ & $5.93{\times}10^{-5}$ & $3.81{\times}10^{-5}$ & $384.0$ \\
+256 & $2.81{\times}10^{-5}$ & $5.00{\times}10^{-6}$ & $2.90{\times}10^{-5}$ & $1.90{\times}10^{-5}$ & $768.0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:dephasing} and Fig.~\ref{fig:dephasing} exhibit both behaviors.
+Explicit $112 \times 112$ tensor-product exponentiation ($N = 4$ qubits coupled
+to an $M_{\mathrm{area}} = 7$ bare lattice $\hat{x} = 2\pi\,\mathrm{diag}(-3,\dots,3)$,
+tested on both the Table~\ref{tab:dephasing} parameters
+$(0.85, 0.85\sqrt{2}), \theta = 1$ and general $(0.65, 0.65\sqrt{2}), \theta = 0.6$)
+confirms bare recurrence $|F_{\mathrm{bare}}(T) - 1| \le 5.0\times 10^{-33}$
+and matches~\eqref{eq:exact-sine} and area-coupled factorization to
+$5.6\times 10^{-16}$. For $\sqrt{2}$ $(0.85, 0.85\sqrt{2})$, both
+$\cos(2\lambda_1) = -0.129$ and $\cos(2\lambda_2) = -0.740$ are negative at
+$T = 2\pi$, directly illustrating Theorem~\ref{thm:dichotomy}(3)'s $r_-$ branch:
+$c_{\mathrm{Weyl}} = 3.3534$ whereas $c_- = c_{\sin} = 0.4850$, matching the
+empirical $N = 10 \to 12$ decay rate of $|F_{\sin}(T)|$ to $< 10^{-6}$. While
+fixed-$\theta = 1$ chains stall at $\mathcal{E}_\infty^{\mathrm{resc}} = 0.0065$
+($0.27 D_1(2\pi)$) at $N = 12$ due to over-damping at $\eta \sim 1$
+(Fig.~\ref{fig:dephasing}(b)), the unrescaled CLT discretization~\eqref{eq:clt-weights}
+reduces $\mathcal{E}_\infty$ monotonically to $2.90\times 10^{-5}$ ($838\times$
+below $D_1(2\pi)$) at $N = 256$. At $N = 12$ (fixed $\theta = 1$),
+$\|H_{B,\mathrm{matter}}^{(12)} - c\Id\| = 1.960 = 1{,}012\,E_{\mathrm{crit}}$,
+while Zhang and Liu's Duhamel inequality holds at every scale
+$\lambda_{\mathrm{scale}} \in [10^{-4}, 0.85]$.
+
+\begin{remark}[Finite-window suppression vs.\ Bohr almost-periodicity]\label{rem:dirichlet}
+At finite $N$, multi-weight chains do not suppress recurrences uniformly on
+$[0, \infty)$; they separate \emph{recurrence timescales}
+(Fig.~\ref{fig:dephasing}(c)). A one-body sum $\sum_j X_j$ over two weights
+reaches $\max_{\eta\in[4,200]}|F_{1\text{-body}}| = 0.9957$ (at
+$\eta \approx 57.70$), and even the multi-mode Weyl operator $W_{12}$ on the
+two-weight $\sqrt{2}$ chain exhibits
+continued-fraction Dirichlet spikes $|F_{\mathrm{Weyl}}| = 0.8845$ at
+$\eta \approx 115.4$ and $0.9792$ at $\eta \approx 279.0$. By contrast, the
+$N = 12$ truncation of the bounded dense Type~$\mathrm{III}_1$ sequence~\eqref{eq:bb-iii1}
+remains bounded by $\max_{\eta\in[4,300]}|F_{\mathrm{Weyl}}(\eta)| = 0.0022$
+across $[4, 300]$ (and $|F_{\sin}(T_{\mathrm{Hod}})| = 2.51\times 10^{-6}$ at
+Hod's period). True decay $\lim_{\eta\to\infty} F(\eta) = 0$ requires taking
+$N \to \infty$ to a continuous (Rajchman) spectral measure.
+\end{remark}
+
+% ============================================================================
+\section{Bandwidth-Matched Lanczos and Krylov Spectral Detector}\label{sec:microscope}
+% ============================================================================
+
+To separate finite-bandwidth spectral cutoffs from fine-grid two-point
+agreement, we run double-reorthogonalized Lanczos tridiagonalization (capped at
+$D_K \le 260$, where every cap-limited $D_K = 260$ model satisfies
+$|\varphi_{259}(2\pi)|^2 < 10^{-30}$, verified $\le 2.5\times 10^{-33}$ in
+\texttt{verify\_paper.py}, while models with $D_K < 260$ exhaust their exact
+finite Krylov space with physical boundary reflection) on
+$\mathcal{L} = \mathrm{diag}(\omega_m)$ with normalized weights $w_m$ for both
+linear shear $F_1(\eta)$ and quadratic focusing $F_2(\eta) = F_1(\eta)^2$
+(exact discrete self-convolution of $(w_m)$ for every model).
+
+\begin{proposition}[Continuum $\mathfrak{su}(1,1)$ Benchmark and Quadratic Doubling]\label{prop:su11}
+For the continuum boost autocorrelation $F_k(\eta) = \sech^{2k}(\eta/2)$
+($k = 1$ linear shear, spectral density $p_1(\omega) = 2\omega/\sinh(\pi\omega)$;
+$k = 2$ quadratic focusing, $p_2(\omega) = \frac{2}{3}(1 + \omega^2)p_1(\omega)$),
+the Bargmann-$k$ discrete-series representation of
+$\mathfrak{su}(1,1)$~\cite{Perelomov1972,Parker2019,DymarskySmolkin2021,Caputa2022}
+fixes the unique Lanczos coefficients and Krylov complexity to
+\begin{equation}\label{eq:su11-exact}
+  b_n^{(k)} = \frac{1}{2}\sqrt{n(n + 2k - 1)}, \quad
+  C_K^{(k)}(\eta) = 2k\sinh^2(\eta/2).
+\end{equation}
+In particular, $b_1^{(1)} = 1/\sqrt{2} \approx 0.70711$,
+$b_5^{(1)} = \frac{1}{2}\sqrt{30} \approx 2.73861$,
+$C_K^{(1)}(2\pi) = \cosh(2\pi) - 1 = 266.747$, and
+$C_K^{(2)}(\eta) = 2 C_K^{(1)}(\eta)$ identically.
+\end{proposition}
+
+\begin{proof}
+Because $p_k(\omega) \sim |\omega|^{2k-1} e^{-\pi|\omega|}$ decays
+exponentially as $|\omega| \to \infty$, its Hamburger moment problem is
+determinate, so $F_k(\eta)$ uniquely determines the Jacobi parameters
+($a_n = 0$ by evenness). In the Bargmann-$k$ representation
+$[K_+, K_-] = -2K_0$, $K_0|n\rangle = (n + k)|n\rangle$,
+$K_+|n\rangle = \sqrt{(n+1)(n+2k)}|n+1\rangle$, the symmetric generator
+$\mathcal{L} = \frac{1}{2}(K_+ + K_-)$ has subdiagonal entries
+$b_n = \frac{1}{2}\sqrt{n(n+2k-1)}$ and coherent-state amplitudes
+$\varphi_n(\eta) = i^n\sqrt{\binom{n+2k-1}{n}}\sech^{2k}(\eta/2)\tanh^n(\eta/2)$,
+whose negative-binomial mean is $C_K^{(k)}(\eta) = 2k\sinh^2(\eta/2)$.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Bandwidth-matched Krylov spectral comparison on $\eta \in [0, 2\pi]$
+(Lanczos cap $D_K \le 260$, orthonormal to $< 10^{-13}$, tridiagonal to
+$< 10^{-12}$). At matched cutoff $\Lambda = 16$, all five families
+non-recurring on $[0, 2\pi]$ with $D_K \ge 129$ cluster within $4.6\%$
+($C_K^{(1)}(2\pi) \in [53.20, 55.74]$), showing that
+$C_K^{(1)}(2\pi)$ primarily detects the spectral bandwidth $\Lambda$ (via
+Szeg\H{o} saturation $b_n \to \Lambda/2$) rather than microscopic dressing.}
+\label{tab:microscope}
+\scriptsize
+\renewcommand{\arraystretch}{1.04}
+\setlength{\tabcolsep}{1.2pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Model (param., $\Lambda$) & $D_K$ & $\max|F{-}F_1|$ & $C_K^{(1)}(2\pi)$ & $b_1 / b_5$ & $\frac{C_K^{(2)}}{C_K^{(1)}}(\pi)$ \\
+\midrule
+Bare ($\delta{=}1.0, 16$)      & 33  & $9.93{\times}10^{-1}$ & $0.000$   & $0.691 / 2.538$ & $2.341$ \\
+Bare ($\delta{=}0.5, 16$)      & 65  & $7.44{\times}10^{-3}$ & $46.454$  & $0.707 / 2.738$ & $2.036$ \\
+Bare ($\delta{=}0.25, 12$)     & 97  & $2.60{\times}10^{-8}$ & $44.422$  & $0.707 / 2.739$ & $2.055$ \\
+Bare ($\delta{=}0.25, 16$)     & 129 & $2.60{\times}10^{-8}$ & $55.147$  & $0.707 / 2.739$ & $2.036$ \\
+\midrule
+Akers irr.\ ($N{=}3, 12$)      & 260 & $5.41{\times}10^{-3}$ & $44.977$  & $0.707 / 2.740$ & $2.056$ \\
+Akers irr.\ ($N{=}6, 16$)      & 260 & $7.47{\times}10^{-6}$ & $55.737$  & $0.707 / 2.739$ & $2.037$ \\
+Dyad ($h{=}\frac{1}{8}, 8$)    & 129 & $4.15{\times}10^{-10}$ & $32.816$ & $0.707 / 2.734$ & $2.070$ \\
+Dyad ($h{=}\frac{1}{8}, 12$)   & 193 & $3.00{\times}10^{-15}$ & $44.924$ & $0.707 / 2.739$ & $2.055$ \\
+Dyad ($h{=}\frac{1}{8}, 16$)   & 257 & $1.22{\times}10^{-15}$ & $55.670$ & $0.707 / 2.739$ & $2.036$ \\
+Dyad ($h{=}\frac{1}{8}, 20$)   & 260 & $1.22{\times}10^{-15}$ & $65.412$ & $0.707 / 2.739$ & $2.022$ \\
+Dyad ($h{=}\frac{1}{8}, 24$)   & 260 & $1.22{\times}10^{-15}$ & $74.357$ & $0.707 / 2.739$ & $2.012$ \\
+\midrule
+Delaunay ($V{=}60, 12$)        & 260 & $8.07{\times}10^{-4}$ & $43.165$  & $0.707 / 2.738$ & $2.055$ \\
+Delaunay ($V{=}60, 16$)        & 260 & $9.96{\times}10^{-5}$ & $53.198$  & $0.707 / 2.739$ & $2.037$ \\
+Fuzzy ($\theta{=}0.10, 3.6$)   & 29  & $2.42{\times}10^{-2}$ & $15.848$  & $0.672 / 1.796$ & $2.033$ \\
+Fuzzy ($\theta{=}0.05, 7.6$)   & 61  & $5.91{\times}10^{-3}$ & $30.206$  & $0.699 / 2.576$ & $2.052$ \\
+Fuzzy ($\theta{=}0.025, 15.6$) & 125 & $1.47{\times}10^{-3}$ & $53.233$  & $0.705 / 2.707$ & $2.030$ \\
+Fuzzy ($\theta{=}0.005, 16^*$) & 257 & $5.86{\times}10^{-5}$ & $55.649$  & $0.707 / 2.737$ & $2.036$ \\
+\midrule
+Continuum $\sech^2(\eta/2)$    & $\infty$ & $0$              & $266.747$ & $0.707 / 2.739$ & $2.000$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:microscope} and Fig.~\ref{fig:microscope-chirality}(a) detail
+all five discrete test families with explicit frequency and weight rules
+$w_m \propto p_1(\omega_m)\Delta\omega_m$ on $[-\Lambda, \Lambda]$:
+\begin{enumerate}
+  \item \emph{Uniform bare grids ($\omega_m = m\delta$):} By Poisson summation,
+    a uniform grid of spacing $h$ weighted by $p_1(mh)h$ produces
+    $F_{\mathrm{grid}}(\eta) = \sum_{k\in\Z} F_1(\eta - 2\pi k/h) / \sum_{k\in\Z} F_1(2\pi k/h)$,
+    so on $\eta \in [0, 2\pi]$ the leading discrepancy is the $k = 1$ alias
+    $F_1(2\pi - 2\pi/h)$: $7.44\times 10^{-3}$ at $h = 0.5$,
+    $4e^{-6\pi} = 2.60\times 10^{-8}$ at $h = 0.25$ (reproducing the plateau of
+    Ref.~\cite{ZhangLiu2026}), and $4e^{-14\pi} = 3.2\times 10^{-19}$ at
+    $h = 1/8$ (below IEEE~754 precision).
+  \item \emph{Akers irrational dressing ($\delta = 1$ plus $N_q$ shifts
+    $\lambda_j/\pi$):} Using incommensurate weights
+    $\lambda_{2k}/\pi = 0.31/(1 + 1.26k)$ and
+    $\lambda_{2k+1}/\pi = 0.41\sqrt{\sqrt{2}-1}/(1 + 0.55(2k+1))$ merged at
+    tolerance $0.04$ with trapezoidal quadrature weights $\Delta\omega_m$,
+    $N_q = 6$ reduces the two-point error on $[0, 2\pi]$ from $0.993$ to
+    $7.47\times 10^{-6}$ while removing exact periodicity.
+  \item \emph{Finite dyadic grid ($h = 2^{-3} = 1/8$, Sec.~4 of
+    Ref.~\cite{AkersMoosaReinking2026}):} Because this finite-stage grid is
+    still uniform with spacing $h = 1/8$, it matches $F_1(\eta)$ on $[0, 2\pi]$
+    to $1.22\times 10^{-15}$ by Poisson aliasing while \emph{recurring
+    identically at $\eta = 2\pi/h = 16\pi \approx 50.27$}
+    ($F(16\pi) = 1.000000000000$, $C_K(16\pi) < 10^{-26}$). Sweeping
+    $\Lambda \in \{8, 12, 16, 20, 24\}$ lifts $b_{\mathrm{sat}} \approx \Lambda/2$
+    and moves $C_K^{(1)}(2\pi)$ monotonically from $32.82$ to $74.36$
+    (leaving a $4.79\times$ gap to $266.75$ at $\Lambda = 16$ despite
+    $10^{-15}$ two-point agreement).
+  \item \emph{Phenomenological Delaunay $S^2$ test spectrum:} Pairwise
+    differences $\sqrt{\mu_i} - \sqrt{\mu_j}$ of the circumcentric DEC
+    $0$-Laplacian on a $V = 60$ random triangulation of $S^2$ (fixed RNG seed
+    $702$), linearly rescaled to $[-\Lambda, \Lambda]$ and pruned at spacing
+    $0.07$ with trapezoidal weights. (We treat this mapping from spatial
+    eigenvalues to boost frequencies strictly as an abstract incommensurate test
+    spectrum.)
+  \item \emph{Phenomenological fuzzy-sphere $S^2_\theta$ test spectrum:}
+    In Dorau, Much, and Verch~\cite{DorauMuchVerch2026}, the $O(\theta^2)$
+    deformed two-point weight $P_\ell(\theta) = 1 - \theta^2\ell(\ell+1)$
+    requires strict positivity up to
+    $L(\theta) = \lceil\frac{1}{2}(-1 + \sqrt{1 + 4/\theta^2})\rceil - 1$
+    (handling exact equality $\ell(\ell+1) = 1/\theta^2$ without off-by-one
+    ambiguity; this sign change reflects breakdown of the $O(\theta^2)$
+    expansion rather than a proven nonperturbative cutoff). Mapping
+    $\ell \mapsto \omega = 0.4\ell$ on a uniform frequency grid of spacing
+    $0.25$ ($0.125$ for $\theta = 0.005$) with modulated weights
+    $w_m \propto p_1(\omega_m)\max(1 - (\theta\omega_m/0.4)^2, 10^{-12})$ and
+    UV cap $\Lambda_{\mathrm{nc}} = \min(0.4 L(\theta), 16)$, $C_K^{(1)}(2\pi)$
+    tracks the uncapped cutoff $\Lambda_{\mathrm{nc}} = 3.6, 7.6, 15.6$ and then
+    plateaus at $55.65$ when $\theta = 0.005$ ($L = 199$) is capped at
+    $\Lambda = 16^*$ (asterisk in Table~\ref{tab:microscope}).
+\end{enumerate}
+
+The main conclusion of Table~\ref{tab:microscope} is clear: at matched
+bandwidth $\Lambda = 16$, all five families non-recurring on $[0, 2\pi]$ with
+$D_K \ge 129$ cluster tightly within $4.6\%$ ($C_K^{(1)}(2\pi) \in [53.20, 55.74]$),
+and at $\Lambda = 12$ the four corresponding families cluster within $4.1\%$
+($[43.17, 44.98]$). Thus $C_K^{(1)}(2\pi)$ acts as a
+\emph{bandwidth-cutoff detector} (governed by Szeg\H{o} saturation
+$b_n \to \Lambda/2$~\cite{Barbon2019,Rabinovici2021}) capable of exposing a
+finite UV cutoff $\Lambda$ invisible to finite-window two-point measurements,
+rather than distinguishing crossed-product dressing from a fine uniform grid at
+fixed $\Lambda$. Across all non-recurring models,
+$C_K^{(2)}(\pi)/C_K^{(1)}(\pi) \in [2.01, 2.07]$ reproduces the continuum
+doubling of Proposition~\ref{prop:su11} (agreeing across families at matched
+$\Lambda$ to $0.001$).
+
+% ============================================================================
+\section{Polarized KMS Chirality Response and Krylov--Dyson Stability}\label{sec:chirality}
+% ============================================================================
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.94\textwidth]{fig2_krylov_microscope_and_chirality.pdf}
+  \caption{\textbf{Bandwidth-controlled Krylov growth, polarized KMS chirality response, and quadratic port stability.}
+  \textbf{(a)}~Lanczos coefficients $b_n$ (top, saturating at $\Lambda/2$) and linear-shear Krylov complexity $C_K^{(1)}(\eta)$ (bottom): at matched $\Lambda = 16$, the $h = 1/8$ dyadic grid ($55.67$) and Delaunay test spectrum ($53.20$) cluster together, separating from the continuum ($266.75$) by $4.79\times$ despite $1.2\times 10^{-15}$ two-point agreement, while widening $\Lambda = 16 \to 24$ lifts $C_K^{(1)}(2\pi)$ to $74.36$.
+  \textbf{(b)}~Chiral horizon ring ($M = 6$, $\phi = \pm 0.70$, $\beta = 0.8$, $H(-\phi) = H(\phi)^\top$): real $P_0$ and single real shears $h_+, h_\times$ give $\operatorname{Im} F \equiv 0$ (top), whereas the complex helicity seed $B_+ = (h_+ + i h_\times)/\sqrt{2}$ yields antisymmetric $\operatorname{Im} F_{B_+}(\pm\phi) = \pm 0.182$. Pure transposition still leaves $C_K(B_+; \pm\phi)$ invariant (bottom, dashed), whereas a toy helicity-odd potential $H_\pm = H(\pm\phi) \pm \kappa V_{\mathrm{diag}}$ ($\kappa = 0.35$) splits complexity on both the real shear probe $h_+$ ($10.78$ vs.\ $5.45$, plotted) and the complex helicity seed $B_+$ ($10.11$ vs.\ $7.82$).
+  \textbf{(c)}~Driven discrete-area rank-$2$ block-Krylov port ($\varepsilon_{\mathrm{free}} = 4.77\times 10^{-12}$): the quadratic Krylov--Dyson bound $\varepsilon(1 + 2L + L^2/2)$ encloses the actual driven error ($4.70\times 10^{-12}$ at $L = 10$, a $72\times$ slack) and improves analytically over Gr\"onwall $\varepsilon e^L$ by $e^{10}/71 = 310.2\times$.}
+  \label{fig:microscope-chirality}
+\end{figure*}
+
+\subsection{Single-shear blindness vs.\ rank-\texorpdfstring{$2$}{2} escape and non-transposition splitting}
+
+Zhang and Liu~\cite{ZhangLiu2026} evaluate Krylov dynamics on a single real
+shear component. On rotating or frame-dragging horizon models where azimuthal
+angular momentum enters through a chiral phase obeying
+$H(-\phi) = H(\phi)^\top$, single-port transposition
+invariance~\cite{Helminen2026Ports} constrains any single-polarization probe.
+
+\begin{theorem}[Real-Port / Single-Shear Blindness, Rank-$2$ KMS Escape, and Transposition Invariance of $b_n, C_K$]\label{thm:chirality}
+Let $H(\phi) = H(\phi)^\dagger \in \C^{M\times M}$ be a Hermitian generator
+satisfying $H(-\phi) = H(\phi)^\top$, with thermal Gibbs state
+$\rho(\phi) = e^{-\beta H(\phi)}/\Tr(e^{-\beta H(\phi)})$ ($\beta \ge 0$).
+Define all operator correlators and Lanczos inner products with respect to the
+\emph{symmetric KMS inner product}
+$(A|B)_{\rho(\phi)} := \Tr(\rho(\phi)^{1/2} A^\dagger \rho(\phi)^{1/2} B)$,
+with normalized autocorrelation
+$F_B(\eta; \phi) := (B | e^{i\eta H(\phi)} B e^{-i\eta H(\phi)})_{\rho(\phi)}/(B|B)_{\rho(\phi)}$
+and cross-correlator
+$G_{XY}(\eta; \phi) := (X | e^{i\eta H(\phi)} Y e^{-i\eta H(\phi)})_{\rho(\phi)}$.
+\begin{enumerate}
+  \item \emph{(Real rank-$1$ port and single real-shear blindness.)}
+    For any \emph{real} rank-$1$ state port $P_0 = |0\rangle\langle 0|$
+    ($|0\rangle \in \R^M$, so $P_0 = P_0^\top = P_0^*$) and any single
+    real-symmetric Hermitian shear operator $B = B^\top = B^*$, every
+    $F_B(\eta; \phi)$, Lanczos pair $(a_n, b_n)$, and Krylov complexity
+    $C_K(B; \eta, \phi)$ is invariant under $\phi \mapsto -\phi$. (Moreover,
+    for any Hermitian $B$, $F_B(\eta; \phi)$ is real and even in $\eta$, so
+    $a_n \equiv 0$.)
+  \item \emph{(Minimal rank-$2$ non-Hermitian helicity escape.)}
+    For orthogonal real-symmetric shears $h_+, h_\times$ and complex
+    (non-Hermitian) helicity seeds $B_\pm = (h_+ \pm i h_\times)/\sqrt{2}$, the
+    antisymmetric cross-correlator
+    $G_{+\times}^{\mathrm{odd}}(\eta; \phi) := \frac{1}{2}[G_{+\times}(\eta; \phi) - G_{\times+}(\eta; \phi)]$,
+    the imaginary autocorrelation $\operatorname{Im} F_{B_+}(\eta; \phi)$, and
+    every diagonal Lanczos coefficient $a_n(B_+; \phi)$ flip sign identically
+    under $\phi \mapsto -\phi$, with
+    \begin{equation}\label{eq:a0-exact}
+      \begin{aligned}
+        a_0(B_+; \phi)
+        &= \frac{(B_+ | [H(\phi), B_+])_{\rho(\phi)}}{(B_+ | B_+)_{\rho(\phi)}}\\
+        &= -\frac{\operatorname{Im}(h_+ | [H(\phi), h_\times])_{\rho(\phi)}}{(B_+ | B_+)_{\rho(\phi)}}.
+      \end{aligned}
+    \end{equation}
+  \item \emph{(Transposition invariance of $b_n, C_K$ vs.\ non-transposition
+    perturbations.)}
+    Under pure transposition $H(-\phi) = H(\phi)^\top$ alone, even for the
+    complex seed $B_+$, every off-diagonal coupling $b_n(B_+)$ and scalar
+    Krylov complexity $C_K(B_+; \eta)$ remain invariant under $\phi \mapsto -\phi$.
+    Splitting $b_n^{(+)} \neq b_n^{(-)}$ and $C_K^{(+)}(\eta) \neq C_K^{(-)}(\eta)$
+    requires a perturbation whose action on the two sectors is not unitarily
+    equivalent to spectral reflection / transposition $H \mapsto H^\top$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1)~Write $H(\phi) = U\Lambda U^\dagger$; since $H(-\phi) = H(\phi)^\top = H(\phi)^*$,
+we have $H(-\phi) = U^*\Lambda U^\top$ with identical eigenvalues $\Lambda$ and
+Gibbs weights $p_a$. For real-symmetric $B = B^* = B^\dagger$,
+$|(U^{*\dagger} B U^*)_{ab}|^2 = |(U^\dagger B U)_{ab}^*|^2 = |(U^\dagger B U)_{ab}|^2$,
+so the KMS spectral weights $w_{ab} \propto \sqrt{p_a p_b}|(U^\dagger B U)_{ab}|^2$
+are identical at $\pm\phi$. For any real $|0\rangle \in \R^M$,
+$\langle 0|(H^\top)^k|0\rangle = \langle 0|H^k|0\rangle$ for all $k \ge 0$
+(note that requiring real $|0\rangle$ is essential: for $M = 2$,
+$H = \sigma_y = -H^\top$, and complex $|0\rangle = (1, i)^\top/\sqrt{2}$, one
+gets $\langle 0|H|0\rangle = +1 \neq -1 = \langle 0|H^\top|0\rangle$).
+
+(2)~For $B_+ = (h_+ + i h_\times)/\sqrt{2}$, $B_+^\top = B_+$ and
+$B_+^* = B_+^\dagger = B_-$, so
+$(U^{*\dagger} B_+ U^*)_{ab} = ((U^\dagger B_+^\dagger U)_{ab})^* = (U^\dagger B_+ U)_{ba}$.
+Because the symmetric KMS factor $\sqrt{p_a p_b}$ is symmetric under
+$a \leftrightarrow b$, the normalized weights satisfy
+\begin{equation}\label{eq:w-swap}
+  w_{ab}(-\phi) = w_{ba}(+\phi), \qquad \omega_{ab} = E_a - E_b = -\omega_{ba},
+\end{equation}
+yielding $F_{B_+}(\eta; -\phi) = \sum_{a,b} w_{ba}(+\phi) e^{-i\omega_{ba}\eta} = F_{B_+}(-\eta; +\phi) = F_{B_+}(\eta; +\phi)^*$.
+(At $\beta > 0$, this fails for unsymmetrized thermal correlators because
+$p_a \neq p_b$.) Hence $\operatorname{Im} F_{B_+}(\eta; -\phi) = -\operatorname{Im} F_{B_+}(\eta; +\phi)$
+and every odd moment flips sign; expanding $(B_+|[H, B_+])_\rho$ and noting
+$(h_+|[H,h_+])_\rho = (h_\times|[H,h_\times])_\rho = 0$ and
+$(h_\times|[H,h_+])_\rho = -(h_+|[H,h_\times])_\rho \in i\R$ proves~\eqref{eq:a0-exact}.
+Similarly, writing $\tilde{h}_\alpha = U^\dagger h_\alpha U$ for
+$\alpha \in \{+, \times\}$ and using
+$(U^{*\dagger} h_\alpha U^*)_{ab} = \tilde{h}_{\alpha,ab}^*$,
+$G_{+\times}(\eta; -\phi) = \sum_{a,b}\sqrt{p_a p_b}\,\tilde{h}_{+,ab}\tilde{h}_{\times,ab}^* e^{i(E_a-E_b)\eta} = G_{\times+}(\eta; +\phi)$,
+whence $G_{+\times}^{\mathrm{odd}}(\eta; -\phi) = -G_{+\times}^{\mathrm{odd}}(\eta; +\phi)$.
+
+(3)~Reflecting the spectral measure $\omega \mapsto -\omega$ maps the
+\emph{real-symmetric} tridiagonal Jacobi matrix $T(+\phi)$ to
+$T(-\phi) = -S T(+\phi) S$ with $S = \mathrm{diag}((-1)^n)$, which flips
+$a_n \mapsto -a_n$ while fixing every $b_n > 0$. Because $T(+\phi)$ is real
+symmetric, $\langle n|e^{-i\eta T(+\phi)}|0\rangle = \overline{\langle n|e^{i\eta T(+\phi)}|0\rangle}$,
+so $|\varphi_n(\eta; -\phi)|^2 = |(-1)^n\langle n|e^{-i\eta T(+\phi)}|0\rangle|^2 = |\varphi_n(\eta; +\phi)|^2$
+and $C_K(B_+; \eta, -\phi) = C_K(B_+; \eta, +\phi)$. Splitting $b_n$ or $C_K$
+between two sectors therefore requires breaking spectral reflection equivalence.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Symmetric KMS chirality audit on the $M = 6$ chiral horizon ring
+($\phi = \pm 0.70$, $\beta = 0.8$, $H(-\phi) = H(\phi)^\top$) and a toy
+helicity-odd potential $H_\pm = H(\pm\phi) \pm \kappa V_{\mathrm{diag}}$
+($\kappa = 0.35$).}
+\label{tab:chirality}
+\scriptsize
+\renewcommand{\arraystretch}{1.08}
+\setlength{\tabcolsep}{1.7pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Probe / model & $\max|\Delta F|$ & $\max|\mathrm{Im}\,F|$ & $a_0(+\phi)$ & $\max|\Delta b|$ & $\max|\Delta C_K|$ \\
+\midrule
+Real port $P_0$         & $0$      & $0$      & $0$        & $0$                 & $0$ \\
+Shear $h_+$             & $0$      & $0$      & $0$        & $0$                 & $0$ \\
+Shear $h_\times$        & $0$      & $0$      & $0$        & $0$                 & $0$ \\
+Helicity $B_+$          & $0.3633$ & $0.1816$ & $+0.08410$ & $5.8{\times}10^{-15}$ & $7.1{\times}10^{-15}$ \\
+Helicity $B_-$          & $0.3633$ & $0.1816$ & $-0.08410$ & $5.8{\times}10^{-15}$ & $7.1{\times}10^{-15}$ \\
+Toy $\pm\kappa V$ ($h_+$) & --- & --- & --- & $1.0573$            & $5.3561$ \\
+Toy $\pm\kappa V$ ($B_+$) & --- & --- & --- & $1.0267$            & $2.4601$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:chirality} and Fig.~\ref{fig:microscope-chirality}(b) benchmark
+Theorem~\ref{thm:chirality} on an $M = 6$ chiral ring
+$H_{jj}(\phi) = \frac{1}{2}(j - \frac{5}{2})$, $H_{j,j+1} = 0.45 e^{i\phi}$,
+$H_{j,j+2} = 0.1125$ ($j = 0,\dots,M-1$, indices modulo $M$, plus Hermitian
+conjugate) with orthogonal real shears
+$h_+ = (|0\rangle\langle 1| + |1\rangle\langle 0|)/\sqrt{2}$ and
+$h_\times = (|1\rangle\langle 2| + |2\rangle\langle 1|)/\sqrt{2}$ ($\beta = 0.8$,
+$\phi = \pm 0.70$). Real $P_0, h_+, h_\times$ show zero response, whereas
+$B_\pm$ yields $\max|F_+ - F_-| = 2\max|\mathrm{Im}\,F| = 0.3633$,
+$a_0(B_+; \pm\phi) = \pm 0.08410$ (odd across a $25$-point sweep
+$\phi \in (-\pi, \pi)$ to $< 10^{-14}$), and
+$\max|G_{+\times}^{\mathrm{odd}}| = 0.04254$ (satisfying
+$G_{+\times}(-\phi) = G_{\times+}(+\phi)$ to $< 10^{-14}$), while $b_n(B_+)$
+and $C_K(B_+)$ remain invariant to $7.1\times 10^{-15}$. To illustrate
+Theorem~\ref{thm:chirality}(3) concretely, adding a toy helicity-odd diagonal
+potential $H_\pm = H(\pm\phi) \pm \kappa V_{\mathrm{diag}}$ with
+$V_{\mathrm{diag}} := \mathrm{diag}(s_0^2,\dots,s_{M-1}^2)$ ($s_j$ linearly
+spaced on $[-1, 1]$, $\kappa = 0.35$)---qualitatively motivated by parity-odd
+gravitational birefringence such as dynamical Chern--Simons
+gravity~\cite{AlexanderYunes2009}, though not derived from its field
+equations---breaks transposition equivalence and splits both $b_n$ and $C_K$:
+for the real shear probe $h_+$ (plotted in
+Fig.~\ref{fig:microscope-chirality}(b)), $\max|\Delta b| = 1.0573$ and
+$C_K^{(+)}(6) = 10.780$ vs.\ $C_K^{(-)}(6) = 5.445$
+($\max|\Delta C_K| = 5.3561$), while for the complex helicity seed $B_+$,
+$\max|\Delta b| = 1.0267$ and $C_K^{(+)}(6) = 10.109$ vs.\
+$C_K^{(-)}(6) = 7.824$ ($\max|\Delta C_K| = 2.4601$).
+
+\subsection{Quadratic Krylov--Dyson stability on driven horizon ports}
+
+When a discrete-area Hamiltonian $H$ is compressed to a finite-dimensional
+block-Krylov model $\widetilde{H}$ accessed via rank-$r$ isometric ports $B$
+and $\widetilde{B}$ and coupled to a time-dependent bath $V(t) = V(t)^\dagger$
+of integrated spectral-norm action $L := \int_0^T \|V(t)\|_2\,dt$
+(where $\|\cdot\|_2$ denotes the operator spectral norm $\sigma_{\max}$), a
+standard Volterra--Dyson resolvent expansion~\cite{Helminen2026Ports} replaces
+exponential Gr\"onwall bounds $\varepsilon_{\mathrm{free}} e^L$ with a
+quadratic bound.
+
+\begin{theorem}[Quadratic Volterra--Dyson Bound on Driven Horizon Ports]\label{thm:kd}
+Let $G_0(t) = B^\dagger e^{-itH} B$ and
+$\widetilde{G}_0(t) = \widetilde{B}^\dagger e^{-it\widetilde{H}}\widetilde{B}$
+be free port propagators of self-adjoint models with isometric ports
+$B^\dagger B = \widetilde{B}^\dagger \widetilde{B} = \Id_r$ (so
+$\|B\|_2 = \|\widetilde{B}\|_2 = 1$), agreeing within
+$\varepsilon_{\mathrm{free}} := \sup_{t\in[0,T]}\|G_0(t) - \widetilde{G}_0(t)\|_2$.
+Under any piecewise-continuous Hermitian port-localized coupling $B V(t) B^\dagger$
+(resp.\ $\widetilde{B} V(t)\widetilde{B}^\dagger$) of action
+$L = \int_0^T \|V(t)\|_2\,dt$, the driven propagators obey
+\begin{equation}\label{eq:kd-bound}
+  \sup_{t\in[0,T]}\|G_V(t) - \widetilde{G}_V(t)\|_2
+  \le \varepsilon_{\mathrm{free}}\!\left(1 + 2L + \frac{L^2}{2}\right),
+\end{equation}
+which improves over $\varepsilon_{\mathrm{free}}\,2^L$ for all real $L \ge 5$
+(and over $\varepsilon_{\mathrm{free}}\,e^L$ for all real $L \ge 1.91$).
+\end{theorem}
+
+\begin{proof}
+Writing the two-time right and left Volterra integral equations
+$G_V(t, u) = G_0(t - u) - i\int_u^t G_V(t, s) V(s) G_0(s - u)\,ds$ ($0 \le u \le t$,
+with $G_V(t) := G_V(t, 0)$) and
+$\widetilde{G}_V(t) = \widetilde{G}_0(t) - i\int_0^t \widetilde{G}_0(t-s) V(s) \widetilde{G}_V(s)\,ds$
+yields the four-term resolvent identity for $\Delta_0 := G_0 - \widetilde{G}_0$:
+\begin{align*}
+  G_V(t) - \widetilde{G}_V(t)
+  &= \Delta_0(t) - i\!\!\int_0^t\!\!\Delta_0(t{-}s)V(s)\widetilde{G}_V(s)\,ds\\
+  &\quad - i\!\!\int_0^t\!\!G_V(t,s)V(s)\Delta_0(s)\,ds\\
+  &\quad - \!\!\int_0^t\!\!\int_0^s\!\!G_V(t,s)V(s)\\
+  &\qquad\quad \times \Delta_0(s{-}u)V(u)\widetilde{G}_V(u)\,du\,ds.
+\end{align*}
+Since $\|B\|_2 = \|\widetilde{B}\|_2 = 1$ and the driven propagators are
+unitary, $\|G_V(t,s)\|_2, \|\widetilde{G}_V(s)\|_2 \le 1$; taking operator
+norms term by term and using
+$\int_0^t\!\int_0^s \|V(s)\|_2\|V(u)\|_2\,du\,ds \le \frac{1}{2}L^2$
+proves~\eqref{eq:kd-bound}. For $f(L) := 2^L - (1 + 2L + L^2/2)$,
+$f(5) = 8.5 > 0$, $f'(5) = 32\ln 2 - 7 > 15$,
+$f''(5) = 32(\ln 2)^2 - 1 > 14$, and $f'''(L) = (\ln 2)^3 2^L > 0$, so
+$f(L) > 0$ for all real $L \ge 5$ (and similarly $e^L > 1 + 2L + L^2/2$ for all
+real $L \ge 1.91$).
+\end{proof}
+
+Compressing a $D = 40$ discrete-area Hamiltonian ($\delta = 0.25$ with chiral
+hopping) to a $12$-dimensional rank-$2$ block-Krylov port gives
+$\varepsilon_{\mathrm{free}} = 4.769\times 10^{-12}$ on $t \in [0, 4]$. Across
+$L \in [0.5, 10]$ (Fig.~\ref{fig:microscope-chirality}(c)), the actual driven
+error at $L = 10$ stays at $4.70\times 10^{-12}$, safely inside the quadratic
+bound $3.39\times 10^{-10}$ (a $72.1\times$ slack reflecting cancellation inside
+the integrals), while the analytical bound ratio against Gr\"onwall
+($1.05\times 10^{-7}$) is $e^{10}/71 = 310.2\times$.
+
+% ============================================================================
+\section{Entropy-Matched Qubit Proxy on Refining Discrete Hodge Complexes}\label{sec:hodge}
+% ============================================================================
+
+To illustrate the inductive-limit crossed product of
+Ref.~\cite{AkersMoosaReinking2026} alongside concrete simplicial geometries, we
+construct an \emph{entropy-matched Araki--Woods qubit proxy} whose modular
+weights $\{\lambda_m^{(r)}\}$ are tuned to the UV scalar entanglement
+increments of two refining discrete exterior calculus
+(DEC)~\cite{Hirani2003,DesbrunHiraniLeokMarsden2005} $0$-form complexes:
+(i)~a periodic $1\mathrm{D}$ ring of unit circumference $L = 1$ (spacing
+$a = 1/N$, $N = 8 \to 16 \to 32 \to 64$, half-ring bipartition with $\Ncut = 2$
+cut edges) and (ii)~a nested $1$-to-$4$ geodesic
+midpoint subdivision of the unit $2$-sphere $S^2(1)$ starting from an
+icosahedron tilted by $0.12345\,\mathrm{rad}$ about the $x$-axis to keep
+vertices in general position off $z = 0$ ($V = 12 \to 42 \to 162 \to 642$,
+Euler characteristic
+$\chi = V - E + F = 2$, strictly positive circumcentric Hodge stars
+$\star_0, \star_1 > 0$, equatorial bipartition $z \ge 0$ with cut-edge counts
+$\Ncut = 10 \to 22 \to 46 \to 94$). We emphasize that this construction feeds
+the classical scalar entanglement increments $\Delta S_{\mathrm{EE}}^{(r)}$ into
+a product Araki--Woods qubit chain; it does not apply Akers's twisted embedding
+directly to the bosonic lattice CCR algebra (where UV and IR scalar modes are
+entangled across the entangling cut and do not factorize as
+$\rho_{r+1} = \rho_r \otimes \rho_{\mathrm{new}}$).
+
+At each stage $r \in \{0, 1, 2, 3\}$, because the DEC $0$-Laplacian
+$\Delta_0 = \star_0^{-1} d_0^\top \star_1 d_0$ is self-adjoint in the
+$\star_0$-inner product, we compute the ground-state Gaussian symplectic
+spectrum $\{\nu_a^{(r)}\}$~\cite{Bombelli1986,Srednicki1993,CasiniHuerta2009}
+of the $\star_0$-symmetrized massive scalar kernel
+$\widetilde{K}^{(r)} = \star_0^{-1/2} d_0^\top \star_1 d_0 \star_0^{-1/2} + \Id$
+and its standard scalar entanglement entropy
+$S_{\mathrm{EE}}^{(r)} = \sum_a [(\nu_a + \frac{1}{2})\ln(\nu_a + \frac{1}{2}) - (\nu_a - \frac{1}{2})\ln(\nu_a - \frac{1}{2})]$.
+On the $1\mathrm{D}$ ring, the increments
+$\Delta S_{\mathrm{EE}}^{(r)} = 0.2270, 0.2299, 0.2307$ approach the $c = 1$
+logarithmic value $\frac{1}{3}\ln 2 \approx 0.2310$; on geodesic $S^2(1)$,
+$S_{\mathrm{EE}}^{(r)}$ grows from $0.1873$ ($V = 12$) to $2.9580$ ($V = 642$),
+following the $2\mathrm{D}$ scalar area law $S_{\mathrm{EE}} \propto \Ncut$.
+At each refinement step $r \to r+1$, to guarantee every single-qubit share
+satisfies $s_m < \ln 2$, we allocate
+$m_{\mathrm{new}} = \max(1, \lceil\Delta S_{\mathrm{EE}}^{(r)}/(0.85\ln 2)\rceil)$
+new qubits (with stage~$0$ initialized as a $55\%/45\%$ two-qubit split in
+$1\mathrm{D}$ and a single qubit on $S^2$, incrementing $m_{\mathrm{new}}$ if
+needed until $\max s_m < 0.96\ln 2$; on $S^2$ this yields
+$m_{\mathrm{new}} = 1, 1, 2, 3$ qubits across stages $r = 0, 1, 2, 3$), weight them by the top positive
+mode-entropy increments so $\sum_m s_m = \Delta S_{\mathrm{EE}}^{(r)}$, and
+invert $h_2(e^{-\lambda_m}/(2\cosh\lambda_m)) = s_m$ to machine precision.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.90\textwidth]{fig3_hodge_s2_crossed_product_refinement.pdf}
+  \caption{\textbf{Entropy-matched Araki--Woods qubit proxy fed by refining scalar DEC Hodge complexes.}
+  \textbf{(a)}~Geodesic $S^2(1)$ subdivisions ($V = 12 \to 642$, equatorial cut edges $\Ncut = 10 \to 94$): scalar Hodge entanglement entropy $\Smat^{(r)}$ rises by $+2.771$ while the proxy bare area $\langle\hat{x}\rangle_r$ shifts downward by $-2.771$, holding the reference-state generalized entropy $\Sgen^{(r)} = 7.2547$ flat to $1.8\times 10^{-15}$.
+  \textbf{(b)}~Center dissolution for $c_0 = e^{it\hat{x}_0}$ ($t = 1.3$): raw commutator norms $\|[\gamma_{0\to r}(c_0), \mathcal{O}_r]\|_{\mathrm{op}}$ grow extensively with $\|\mathcal{O}_r\|_{\mathrm{op}} = N_{\mathrm{tail}}$ ($0 \to 5.87$ in $1\mathrm{D}$, $0 \to 9.79$ in $2\mathrm{D}$), while the normalized per-qubit norm $\|[\gamma_{0\to r}(c_0), \mathcal{O}_r]\|_{\mathrm{op}}/\|\mathcal{O}_r\|_{\mathrm{op}}$ remains $O(1)$ across all stages ($1.95\text{--}1.96$ in $1\mathrm{D}$, $1.97 \to 1.63$ in $2\mathrm{D}$).}
+  \label{fig:hodge-refinement}
+\end{figure*}
+
+In the continuous-area algebra $\mathcal{A}_r$ of Sec.~3 of
+Ref.~\cite{AkersMoosaReinking2026}, the twisted refinement embedding is
+$\gamma_r(a_r \otimes f(\hat{x}_r)) = a_r \otimes f(\hat{x}_{r+1} + K_{\mathrm{new}})$
+with trace $\tau_r(A) = \int_\R e^x \Tr_{\mathcal{Q}_{\ell,r}}(A(x))\,dx$,
+where $K_{\mathrm{new}} = \sum_{m=1}^{m_{\mathrm{new}}}(\lambda_m Z_m + \ln(2\cosh\lambda_m)\Id)$
+has eigenvalues $\kappa_b = \epsilon_b + \ln Z_{\mathrm{new}}$,
+$\epsilon_b := \sum_m (-1)^{b_m}\lambda_m$, and
+$Z_{\mathrm{new}} := \prod_m 2\cosh\lambda_m = \sum_b e^{-\epsilon_b}$.
+In the finite dyadic-grid formulation of Sec.~4 of
+Ref.~\cite{AkersMoosaReinking2026} (grid $\mathcal{G}_r \subset h_r\Z$,
+$h_r = 2^{-r}$, cumulative partition function $Z_r := \prod_{j=1}^{N_r} 2\cosh\lambda_j$,
+$Z_{r+1} = Z_r Z_{\mathrm{new}}$), the embedding shifts by $\epsilon_b$ alone
+under the normalized dyadic trace
+$\hat{\tau}_r(A) = \frac{e^{h_r} - 1}{Z_r}\sum_{a\in\mathcal{G}_r} e^a \Tr_{\mathcal{Q}_{\ell,r}}(A(a))$.
+
+\begin{theorem}[Trace, Density, Generalized-Entropy, and Center Properties of the Refinement Chain]\label{thm:hodge}
+Let $\{(\mathcal{A}_r, \gamma_r, \tau_r)\}_{r=0}^R$ be an Araki--Woods
+refinement chain with positive weights $\{\lambda_m^{(r)}\}$, reference state
+$|\Psi_g\rangle_r = |\Omega_r\rangle \otimes |g\rangle$ with Gaussian
+wavefunction $g(q) = (\pi\sigma_g^2)^{-1/4} e^{-(q-q_0)^2/(2\sigma_g^2)}$
+(differential entropy $H[g] = \frac{1}{2}\ln(\pi e\sigma_g^2)$), and any
+twisted pushed-forward excited state
+$|\psi_{\mathrm{exc}}\rangle_{r+1} := U_{\mathrm{shift}}(|\psi_{\mathrm{exc}}\rangle_r \otimes |\Omega_{\mathrm{new}}\rangle)$
+with $U_{\mathrm{shift}} := e^{i\hat{p} K_{\mathrm{new}}}$ (whose area-shifted state density is
+$\sigma_{r+1}(x) = \sum_b e^{-\kappa_b}\sigma_r(x+\kappa_b)\otimes|b\rangle\langle b|$,
+where $|\Omega_{\mathrm{new}}\rangle$ is the GNS purification of
+$\rho_{\mathrm{new}} = e^{-K_{\mathrm{new}}}$).
+\begin{enumerate}
+  \item \emph{(Continuous-area and finite dyadic-grid trace compatibility.)}
+    For arbitrary real $\lambda_m > 0$, $\tau_{r+1}(\gamma_r(A)) = \tau_r(A)$
+    holds identically. For the finite dyadic grid $\mathcal{G}_r$
+    ($h_{r+1} = h_r/2$, Sec.~4 of Ref.~\cite{AkersMoosaReinking2026}), whenever
+    the weights are dyadically quantized ($\lambda_m \in h_{r+1}\Z_{>0}$, so
+    $\epsilon_b \in h_{r+1}\Z$) and $A$ is piecewise constant on coarse cells
+    with support strictly inside the interior of $\mathcal{G}_r$ (bounded away
+    from $\partial\mathcal{G}_r$ by $\sum_m \lambda_m$),
+    $\hat{\tau}_{r+1}(\gamma_r(A)) = \hat{\tau}_r(A)$ holds identically via
+    $(e^{h_{r+1}} - 1)(1 + e^{h_{r+1}}) = e^{h_r} - 1$.
+  \item \emph{(Density-matrix compatibility on all of $\mathcal{A}_{r+1}$.)}
+    For both $|\Psi_g\rangle_r$ and $|\psi_{\mathrm{exc}}\rangle_r$, the
+    trace-normalized density operators satisfy
+    $\varrho_{r+1} = \gamma_r(\varrho_r)$ on the entire algebra
+    $\mathcal{A}_{r+1}$ (including off-diagonal operators on newly added qubits).
+  \item \emph{(Cutoff-invariant generalized entropy.)}
+    The Type~$\mathrm{II}_\infty$ von Neumann entropy
+    $\Sgen^{(r)} := -\tau_r(\varrho_r\ln\varrho_r)$ is strictly independent of
+    $r$ for both $|\Psi_g\rangle_r$ and $|\psi_{\mathrm{exc}}\rangle_r$.
+    Specifically on the semiclassical reference state $|\Psi_g\rangle_r$, it
+    decomposes as
+    \begin{equation}\label{eq:sgen-decomp}
+      \Sgen^{(r)} = \langle\hat{x}_r\rangle_r + \Smat^{(r)} + H[g] = q_0 + H[g],
+    \end{equation}
+    while $\langle\hat{x}_r\rangle_r$ shifts downward by $-\Delta\Smat^{(r)}$,
+    $\Smat^{(r)}$ shifts upward by $+\Delta\Smat^{(r)}$, and
+    $\operatorname{Var}(\hat{x}_r)$ increases by
+    $\operatorname{Var}(K_{\mathrm{new}}) \ge 0$.
+  \item \emph{(Exact center dissolution criterion and discrete resonance.)}
+    For any central element $c_r = e^{it\hat{x}_r} \in \mathcal{Z}(\mathcal{A}_r)$
+    mapped to $\gamma_r(c_r) = e^{it(\hat{x}_{r+1} + K_{\mathrm{new}})}$, its
+    commutator with the ladder operator $b = |0\rangle\langle 1|$ on a newly
+    resolved qubit $m$ (with phases $u_0 = e^{it\kappa_{0,m}}$,
+    $u_1 = e^{it\kappa_{1,m}}$) has $(0, 1)$ matrix block
+    \begin{equation}\label{eq:center-crit}
+      [\gamma_r(c_r),\, \Id_{\mathrm{rest}}\otimes b]_{0,1}
+      = (u_0 - u_1)\, e^{it\hat{x}_{r+1}} \prod_{m'\neq m} e^{it K_{(m')}},
+    \end{equation}
+    whose operator norm is $|u_0 - u_1| = 2|\sin(t\lambda_m)|$. Hence for every
+    $\lambda_m \neq 0$, centrality is broken for all generic
+    $t \notin (\pi/\lambda_m)\Z$ (and thus $\gamma_r(\mathcal{Z}(\mathcal{A}_r))$
+    leaves $\mathcal{Z}(\mathcal{A}_{r+1})$ as a subalgebra).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1)~Substituting $x' = x + \kappa_b$ in $\tau_{r+1}(\gamma_r(A))$ pulls out
+$\sum_b e^{-\kappa_b} = Z_{\mathrm{new}}^{-1}\sum_b e^{-\epsilon_b} = 1$. On
+the dyadic grid, under $\epsilon_b \in h_{r+1}\Z$ and interior support, the
+index shift $a' = a + \epsilon_b$ maps the support of $A$ bijectively inside
+$\mathcal{G}_{r+1}$ with factor $e^{-\epsilon_b}$; summing over $b$ cancels
+$Z_{\mathrm{new}}$, and splitting each coarse cell $\{x, x + h_{r+1}\}$ gives
+$(e^{h_{r+1}} - 1)(e^x + e^{x+h_{r+1}}) = (e^{h_r} - 1)e^x$.
+
+(2)~Define $\sigma_r(x) := e^x \varrho_r(x)$. Because $|\Omega_{\mathrm{new}}\rangle$
+is GNS-diagonal in the eigenbasis $|b\rangle$ of $K_{\mathrm{new}}$ with
+weights $e^{-\kappa_b}$, any $B(x) = \sum_{b,b'} B_{b,b'}(x)\otimes|b\rangle\langle b'| \in \mathcal{A}_{r+1}$
+has expectation
+$\langle\psi_{r+1}|B|\psi_{r+1}\rangle = \sum_b e^{-\kappa_b}\int_\R\Tr_{\mathcal{Q}_{\ell,r}}(\sigma_r(x+\kappa_b)B_{b,b}(x))\,dx = \sum_b\int_\R e^x \Tr_{\mathcal{Q}_{\ell,r}}(\varrho_r(x+\kappa_b)B_{b,b}(x))\,dx = \tau_{r+1}(\gamma_r(\varrho_r) B)$
+(using $e^{-\kappa_b}\sigma_r(x+\kappa_b) = e^x \varrho_r(x+\kappa_b)$). By
+faithfulness of $\tau_{r+1}$, $\varrho_{r+1} = \gamma_r(\varrho_r)$ on all of
+$\mathcal{A}_{r+1}$.
+
+(3)~Since $\gamma_r$ is a unital $^*$-homomorphism, $\varrho_{r+1} = \gamma_r(\varrho_r)$
+and $\tau_{r+1}\circ\gamma_r = \tau_r$ give
+$-\tau_{r+1}(\varrho_{r+1}\ln\varrho_{r+1}) = -\tau_{r+1}(\gamma_r(\varrho_r\ln\varrho_r)) = -\tau_r(\varrho_r\ln\varrho_r)$
+for both $|\Psi_g\rangle_r$ and $|\psi_{\mathrm{exc}}\rangle_r$. On
+$|\Psi_g\rangle_r$, $\varrho_r(x) = e^{-x}\rho_r |g(x + K_r)|^2$ gives
+$\ln\varrho_r(x) = -x - K_r + \ln|g(x + K_r)|^2$; substituting into
+$-\tau_r(\varrho_r\ln\varrho_r)$ and changing variable $q = x + K_r$ yields
+$\langle\hat{x}_r\rangle_r + \langle K_r\rangle_r - \int_\R |g(q)|^2\ln|g(q)|^2 dq = \langle\hat{x}_r\rangle_r + \Smat^{(r)} + H[g] = q_0 + H[g]$
+(note that~\eqref{eq:sgen-decomp} is specific to $|\Psi_g\rangle_r$; general
+entangled excited states still have invariant $-\tau_r(\varrho_r\ln\varrho_r)$,
+but without a single factorized $H[g]$ term). Independence of the qubits adds
+$\operatorname{Var}(K_{\mathrm{new}}) \ge 0$ to $\operatorname{Var}(\hat{x}_r)$.
+
+(4)~Factoring $e^{it\hat{x}_{r+1}}\prod_{m'\neq m}e^{it K_{(m')}}$ (which
+commutes with $\Id_{\mathrm{rest}}\otimes b$) out of the commutator leaves
+$[\mathrm{diag}(u_0, u_1), |0\rangle\langle 1|]_{0,1} = u_0 - u_1$, with
+unitary-preserved operator norm $|u_0 - u_1| = 2|\sin(t\lambda_m)|$, vanishing
+iff $t\lambda_m \in \pi\Z$.
+\end{proof}
+
+\begin{remark}[Structural scope of~\eqref{eq:sgen-decomp}]\label{rem:sgen-scope}
+Once any positive modular weights $\{\lambda_m^{(r)}\}$ are supplied, the
+cancellation $\langle\hat{x}_r\rangle_r + \Smat^{(r)} = q_0$ in
+Theorem~\ref{thm:hodge}(3) is a structural consistency identity of the
+crossed-product embedding (analogous to bare-area vs.\ matter-entropy
+renormalization~\cite{Jacobson1994,FursaevSolodukhin1996}), rather than a
+dynamical derivation from the Hodge field equations. The refining DEC complexes
+supply physically structured UV increments (logarithmic in $1\mathrm{D}$,
+area-law in $2\mathrm{D}$). Generic real Hodge-derived weights $\lambda_m$
+satisfy continuous-area trace compatibility identically, whereas finite
+dyadic-grid trace compatibility additionally requires quantizing $\lambda_m$
+onto $h_{r+1}\Z_{>0}$ (with quantization error $O(2^{-r}) \to 0$).
+\end{remark}
+
+\begin{table}[t]
+\centering
+\caption{Refining $1\mathrm{D}$ ring ($q_0 = 4, \sigma_g = 1.1$) and $2\mathrm{D}$
+geodesic $S^2(1)$ ($q_0 = 6, \sigma_g = 1.2$, wavefunction width in $g(q)$)
+Hodge-fed qubit proxies. Both raw commutator norm
+$C_{\mathrm{raw}} := \|[\gamma_{0\to r}(c_0), \mathcal{O}_r]\|_{\mathrm{op}}$
+and normalized per-qubit norm $C_{\mathrm{raw}}/\|\mathcal{O}_r\|_{\mathrm{op}}$
+($\|\mathcal{O}_r\|_{\mathrm{op}} = N_{\mathrm{tail}}$, $t = 1.3$) are reported.}
+\label{tab:hodge}
+\scriptsize
+\renewcommand{\arraystretch}{1.08}
+\setlength{\tabcolsep}{1.8pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Complex (Stage) & $\Ncut$ & $\langle\hat{x}\rangle_r$ & $\Smat^{(r)}$ & $\Sgen^{(r)}$ & $C_{\mathrm{raw}}$ ($/N_{\mathrm{tail}}$) \\
+\midrule
+$1\mathrm{D}$ ($N{=}8$)   & 2  & $+3.1933$ & $0.8067$ & $5.16767512$ & $0.00$ ($0.00$) \\
+$1\mathrm{D}$ ($N{=}16$)  & 2  & $+2.9663$ & $1.0337$ & $5.16767512$ & $1.95$ ($1.95$) \\
+$1\mathrm{D}$ ($N{=}32$)  & 2  & $+2.7364$ & $1.2636$ & $5.16767512$ & $3.91$ ($1.96$) \\
+$1\mathrm{D}$ ($N{=}64$)  & 2  & $+2.5057$ & $1.4943$ & $5.16767512$ & $5.87$ ($1.96$) \\
+\midrule
+$2\mathrm{D}$ ($V{=}12$)  & 10 & $+5.8127$ & $0.1873$ & $7.25468650$ & $0.00$ ($0.00$) \\
+$2\mathrm{D}$ ($V{=}42$)  & 22 & $+5.4807$ & $0.5193$ & $7.25468650$ & $1.97$ ($1.97$) \\
+$2\mathrm{D}$ ($V{=}162$) & 46 & $+4.7043$ & $1.2957$ & $7.25468650$ & $5.74$ ($1.91$) \\
+$2\mathrm{D}$ ($V{=}642$) & 94 & $+3.0420$ & $2.9580$ & $7.25468650$ & $9.79$ ($1.63$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:hodge} and Fig.~\ref{fig:hodge-refinement} record the quadrature
+and grid checks on both chains. Across all four $S^2(1)$ stages, continuous-area
+trace compatibility (Sec.~3 of Ref.~\cite{AkersMoosaReinking2026}) holds to
+$8.88\times 10^{-16}$, multi-point dyadic-grid trace compatibility (Sec.~4 of
+Ref.~\cite{AkersMoosaReinking2026}, tested on interior-supported matrix
+observables with positively quantized weights $\lambda_m^{(q)} \in h_{r+1}\Z_{>0}$)
+holds to $5.33\times 10^{-15}$, density-matrix compatibility holds to
+$4.55\times 10^{-18}$ on $|\Psi_g\rangle_r$, $1.55\times 10^{-16}$ on a
+non-reference mixed excited state ($M_0\otimes\rho_{\mathrm{tail}}$ shifted by
+$K_{\mathrm{tail}}$), and $2.78\times 10^{-17}$ ($6.94\times 10^{-18}$ on $S^2$)
+against dense off-diagonal new-qubit observables in $\mathcal{A}_{r+1}$
+evaluated via the explicit purified GNS vector $|\Omega_{\mathrm{new}}\rangle$
+and full matrix trace, and $\Sgen^{(r)}$ stays invariant to $1.78\times 10^{-15}$
+($2.66\times 10^{-15}$ in $1\mathrm{D}$). For
+$\mathcal{O}_r = \sum_{j\in\mathrm{tail}} X_j$ ($t = 1.3$), the SVD commutator
+norm matches the exact formula $2\sum_{j\in\mathrm{tail}}|\sin(t\lambda_j)|$ to
+$< 10^{-12}$, growing extensively with $N_{\mathrm{tail}} = \|\mathcal{O}_r\|_{\mathrm{op}}$
+while the normalized per-qubit norm stays $O(1)$ ($1.95\text{--}1.96$ in
+$1\mathrm{D}$, $1.97 \to 1.63$ in $2\mathrm{D}$).
+
+% ============================================================================
+\section{Verification, Lean 4 Scope, and Open Questions}\label{sec:outlook}
+% ============================================================================
+
+Two independent verification artifacts accompany this manuscript:
+\begin{enumerate}
+  \item \emph{Numerical verification suite (\texttt{verify\_paper.py}):}
+    Reproduces every numerical constant, table entry, and plotted curve across
+    Sections~\ref{sec:recurrence}--\ref{sec:hodge} ($275$ regression and
+    algebraic consistency checks in $\approx 7\,\mathrm{s}$ on CPU under
+    \texttt{python3 -B -W error} with zero warnings; worst-case residuals in
+    Table~\ref{tab:residuals}).
+  \item \emph{Machine-checked discrete/rational algebra
+    (\texttt{Crossed\-Product\-Krylov\-Horizons.lean}):}
+    A standalone, zero-Mathlib, zero-\texttt{sorry}, zero-custom-axiom Lean~4.36.0
+    file verified directly via \texttt{lean} (\texttt{-DwarningAsError=true})
+    and compiled \texttt{.olean} kernel replay (\texttt{leanchecker --fresh}),
+    depending solely on standard core
+    axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}),
+    that proves $12$ finite-dimensional and exact rational/complex-rational
+    ($\Q, \Q[i]$) algebraic theorems listed in Table~\ref{tab:lean}. All
+    transcendental functions ($\sech, \cos, \exp, \ln$), continuum integrals,
+    Araki--Woods ITPFI factor classifications, and floating-point Lanczos/Hodge
+    computations lie outside this zero-Mathlib script and are proved in prose
+    and checked numerically by \texttt{verify\_paper.py}.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{Worst-case numerical verification residuals reported by
+\texttt{verify\_paper.py} across Sections~\ref{sec:recurrence}--\ref{sec:hodge}.}
+\label{tab:residuals}
+\scriptsize
+\renewcommand{\arraystretch}{1.06}
+\setlength{\tabcolsep}{2.3pt}
+\begin{tabular}{@{}lc@{}}
+\toprule
+Numerical verification check & Max residual \\
+\midrule
+$112\times 112$ bare-area recurrence $|F_{\mathrm{bare}}(T){-}1|$ & $5.0{\times}10^{-33}$ \\
+$112\times 112$ Eq.~\eqref{eq:exact-sine} \& coupled factorization & $5.6{\times}10^{-16}$ \\
+$6$-entry dressing sign table~\eqref{eq:sign-table} (Fourier grid) & $2.3{\times}10^{-15}$ \\
+Lanczos orth.\ / tridiag.\ residual ($5$ families) & $< 10^{-12}$ \\
+Real-port / single-shear blindness ($P_0, h_+, h_\times$) & $< 10^{-14}$ \\
+Rank-$2$ KMS odd parity ($25$-pt $\phi$ sweep, $G_{+\times}$) & $< 10^{-14}$ \\
+$S^2$/$1\mathrm{D}$ trace compat.\ (Sec.~3 / Sec.~4 of Ref.~\cite{AkersMoosaReinking2026}) & $5.3{\times}10^{-15}$ \\
+$S^2$ density compat.\ (ref., exc., off-diag.\ $\mathcal{A}_{r+1}$) & $1.6{\times}10^{-16}$ \\
+$S^2$/$1\mathrm{D}$ $\Sgen^{(r)}$ cutoff invariance & $2.7{\times}10^{-15}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Exact theorem-level scope of the bundled zero-Mathlib Lean~4.36.0
+script \texttt{CrossedProductKrylovHorizons.lean} ($12$ theorems over $\Q$ and
+$\Q[i]$; continuum/transcendental/numerical results are proved in prose and
+checked by \texttt{verify\_paper.py}).}
+\label{tab:lean}
+\scriptsize
+\renewcommand{\arraystretch}{1.05}
+\setlength{\tabcolsep}{1.3pt}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Theorem & Machine-checked discrete/rational content \\
+\midrule
+\texttt{thm01} & Gen.-$n$ $\Q$-matrix $\ad_{X+K}^k(B) = \ad_X^k(B)$ (Thm.~\ref{thm:dichotomy}(1)) \\
+\texttt{thm02} & $6$-entry sign table~\eqref{eq:sign-table} on $\Q{\times}\mathrm{Bool}$ (Thm.~\ref{thm:dichotomy}(2)) \\
+\texttt{thm03} & Arbitrary-$N$ commensurability \& $\sqrt{2},\phi \notin \Q$ (Thm.~\ref{thm:dichotomy}(3)) \\
+\texttt{thm04} & $2{\times}2$ KMS traces ($W_\pm, S_1$), $|r_\pm| < 1$, $\theta{=}\frac{\pi}{2}$ edge \\
+\texttt{thm05} & Exact $\inf_c$ centering \& $\Omega(N)$ over $\lambda_{\min} \in \Q_{>0}$ (Thm.~\ref{thm:dichotomy}(4)) \\
+\texttt{thm06} & $\mathfrak{su}(1,1)$ commutator \& rat.\ $\cosh\eta{-}1 = 2\sinh^2(\eta/2)$ \\
+\texttt{thm07} & Gen.-$n$ all-$k$ KMS real-shear blindness \& $\sigma_y$ ex. \\
+\texttt{thm08} & Gen.-$n$ Eq.~\eqref{eq:a0-exact}, $(-1)^k$ flip, $3{\times}3$ Peierls, $-STS$ \\
+\texttt{thm09} & Gen.-$n$ $4$-term Volterra id., $L{\ge}4$ Taylor, $2^m$ ($m{\ge}5$) \\
+\texttt{thm10} & Sharp iff $O(\theta^2)$ cutoff $P_\ell \le 0 \leftrightarrow q \le p\ell(\ell{+}1)$ \\
+\texttt{thm11} & Multi-pt dyadic $\pm s$ shifts \& $2$-branch compat.\ (Thm.~\ref{thm:hodge}(1)) \\
+\texttt{thm12} & Full $2{\times}2$ $[D, b]$ entries \& iff $u_0 = u_1$ (Thm.~\ref{thm:hodge}(4)) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two scope boundaries merit clear statement. First, our analysis models horizon
+matter by free Araki--Woods qubit chains and Gaussian scalar DEC fields on
+fixed geometries; it clarifies how modular crossed-product dressing modifies
+recurrence premises, bandwidth-limited Krylov growth, and cutoff-independent
+generalized entropy in regulated semiclassical models, rather than deriving a
+nonperturbative quantum-gravity microstate count. Second, as established in
+Theorem~\ref{thm:dichotomy}(3) and Theorem~\ref{thm:chirality}(3), every
+finite-$N$ truncation remains Bohr almost-periodic, and splitting scalar Krylov
+complexity $C_K^{(+)} \neq C_K^{(-)}$ requires a perturbation inequivalent to
+pure transposition $H \mapsto H^\top$.
+
+Three open questions follow directly: (i)~extending~\eqref{eq:exact-sine} from
+product Araki--Woods states to interacting chaotic horizon baths to determine
+how eigenstate thermalization modifies finite-$N$ almost-recurrence timescales;
+(ii)~constructing twisted refinement embeddings directly on bosonic lattice
+CCR algebras and lifting Section~\ref{sec:hodge} from scalar $0$-forms to
+linearized spin-$1$ and spin-$2$ gauge edge modes~\cite{DonnellyWall2015}; and
+(iii)~evaluating the polarized KMS drift $a_0(B_\pm)$ on realistic Kerr
+quasinormal-mode spectra to quantify observational bandwidth requirements for
+separating frame-dragging chirality from parity-odd gravitational birefringence.
+
+\medskip
+\noindent\textbf{AI-Assistance Disclosure.}\enspace
+AI-assisted symbolic checking, Lean~4 proof drafting, numerical verification,
+figure generation, and editing tools were used during preparation; all
+mathematical proofs, citations, code, and numerical outputs were independently
+audited and verified by the author.
+
+{\scriptsize
+\let\oldthebibliography\thebibliography
+\renewcommand{\thebibliography}[1]{%
+  \oldthebibliography{#1}%
+  \setlength{\itemsep}{0pt plus 0.2pt}%
+  \setlength{\parskip}{0pt}%
+}
+\bibliographystyle{unsrt}
+\bibliography{refs}
+}
+
+\end{document}
